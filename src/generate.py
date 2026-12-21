@@ -8,13 +8,11 @@ from embed import load_model
 from retrieve import DEFAULT_QUESTION, retrieve
 from store import open_collection
 
-# Lê host e modelo do ambiente; os padrões batem com .env.example.
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:1.7b")
 
 
 def build_prompt(question, chunks):
-    """Monta o prompt com a pergunta e os pedaços recuperados."""
     context_parts = []
     for chunk in chunks:
         context_parts.append(
@@ -31,7 +29,6 @@ def build_prompt(question, chunks):
 
 
 def generate_answer(question, chunks, host=OLLAMA_HOST, model_name=OLLAMA_MODEL):
-    """Envia o prompt para a API de chat do Ollama e devolve o texto da resposta."""
     payload = {
         "model": model_name,
         "stream": False,
@@ -87,7 +84,6 @@ def generate_answer(question, chunks, host=OLLAMA_HOST, model_name=OLLAMA_MODEL)
 
 
 def format_sources(chunks):
-    """Lista as fontes e os índices dos pedaços usados na geração."""
     lines = []
     for chunk in chunks:
         lines.append(f"- fonte={chunk['source']} chunk={chunk['chunk_index']}")

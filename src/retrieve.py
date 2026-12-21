@@ -3,13 +3,11 @@ import sys
 from embed import embed_chunks, load_model
 from store import open_collection
 
-# Pergunta padrão: a resposta está em data/amostra.txt.
 DEFAULT_QUESTION = "Qual é o nome do wifi da biblioteca?"
 TOP_K = 3
 
 
 def retrieve(question, model, collection, top_k=TOP_K):
-    """Busca os pedaços mais próximos da pergunta e devolve texto, fonte, índice e distância."""
     stored = collection.count()
     if stored == 0:
         raise RuntimeError(

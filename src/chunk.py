@@ -2,13 +2,11 @@ from pathlib import Path
 
 from load import load_txt
 
-# Tamanho fixo de cada pedaço e quanto ele repete do pedaço anterior.
 CHUNK_SIZE = 400
 OVERLAP = 80
 
 
 def chunk_text(text, chunk_size=CHUNK_SIZE, overlap=OVERLAP):
-    """Divide o texto em pedaços sobrepostos e devolve a lista de trechos."""
     if chunk_size <= 0:
         raise ValueError("chunk_size precisa ser maior que zero")
     if overlap < 0 or overlap >= chunk_size:
@@ -18,7 +16,6 @@ def chunk_text(text, chunk_size=CHUNK_SIZE, overlap=OVERLAP):
     start = 0
     text_length = len(text)
 
-    # Avança de (chunk_size - overlap) em (chunk_size - overlap) até o fim.
     while start < text_length:
         end = min(start + chunk_size, text_length)
         chunks.append(text[start:end])

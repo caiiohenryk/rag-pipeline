@@ -5,17 +5,14 @@ from sentence_transformers import SentenceTransformer
 from chunk import chunk_text
 from load import load_txt
 
-# Modelo multilíngue pequeno, adequado para textos em português.
 MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 
 def load_model(model_name=MODEL_NAME):
-    """Carrega o modelo de embeddings do Sentence Transformers."""
     return SentenceTransformer(model_name)
 
 
 def embed_chunks(chunks, model):
-    """Transforma uma lista de trechos de texto em uma lista de vetores."""
     vectors = model.encode(chunks, convert_to_numpy=True)
     return vectors
 

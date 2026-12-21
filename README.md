@@ -4,6 +4,10 @@ Este repositório é o projeto do Dia 1: um chatbot RAG básico.
 
 O fluxo do dia 1 é: carregar o TXT, dividir em pedaços, gerar embeddings com Sentence Transformers, guardar no Chroma, buscar os trechos mais próximos e responder com o Ollama, citando a fonte.
 
+![Arquitetura do chatbot RAG do Dia 1](docs/arquitetura.png)
+
+Arquitetura do Dia 1: o TXT é carregado, dividido e vetorizado; o Chroma guarda os pedaços; o chat busca os trechos próximos e o Ollama `qwen3:1.7b` responde citando a fonte.
+
 ## Preparação
 
 ```bash

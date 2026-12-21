@@ -12,13 +12,11 @@ COLLECTION_NAME = "rag_chunks"
 
 
 def open_collection(chroma_dir=CHROMA_DIR, collection_name=COLLECTION_NAME):
-    """Abre (ou cria) uma coleção persistente do Chroma em chroma_db/."""
     client = chromadb.PersistentClient(path=str(chroma_dir))
     return client.get_or_create_collection(name=collection_name)
 
 
 def upsert_chunks(collection, source_name, chunks, vectors):
-    """Grava ou atualiza os pedaços, com id estável, texto, vetor e metadados."""
     ids = [f"{source_name}:{index}" for index in range(len(chunks))]
     metadatas = [
         {"source": source_name, "chunk_index": index}
