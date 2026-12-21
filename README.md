@@ -2,11 +2,19 @@
 
 Este repositório é o projeto do Dia 1: um chatbot RAG básico.
 
-Os próximos passos serão adicionados um de cada vez.
+O fluxo do dia 1 é: carregar o TXT, dividir em pedaços, gerar embeddings com Sentence Transformers, guardar no Chroma, buscar os trechos mais próximos e responder com o Ollama, citando a fonte.
+
+## Preparação
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+O Ollama precisa estar em execução. Este projeto usa o modelo local `qwen3:1.7b`. Os valores padrão estão em `.env.example`.
 
 ## Passo 2 — carregar e dividir o texto
-
-Com o ambiente virtual ativo, na pasta do projeto:
 
 ```bash
 python src/chunk.py
@@ -17,7 +25,6 @@ O script lê `data/amostra.txt` e imprime cada pedaço com o índice. O tamanho 
 ## Passo 3 — gerar embeddings
 
 ```bash
-pip install -r requirements.txt
 python src/embed.py
 ```
 
@@ -26,7 +33,6 @@ O script lê `data/amostra.txt`, divide o texto em pedaços e gera um vetor para
 ## Passo 4 — guardar no Chroma
 
 ```bash
-pip install -r requirements.txt
 python src/store.py
 ```
 
@@ -43,8 +49,6 @@ O script transforma a pergunta em vetor e pede ao Chroma os pedaços mais próxi
 
 ## Passo 6 — gerar a resposta com o Ollama
 
-O Ollama precisa estar em execução. Este passo usa o modelo local `qwen3:1.7b`. Os valores padrão estão em `.env.example`:
-
 ```bash
 export OLLAMA_HOST=http://127.0.0.1:11434
 export OLLAMA_MODEL=qwen3:1.7b
@@ -53,3 +57,11 @@ python src/generate.py "Qual é o endereço da biblioteca?"
 ```
 
 O script busca os pedaços mais próximos, pede ao modelo para responder só com esses trechos e cita a fonte e o índice do pedaço. Ele imprime a resposta e as fontes usadas. Se o Ollama estiver parado ou o modelo faltar, mostra um erro em português.
+
+## Passo 7 — conversar no terminal
+
+```bash
+python src/chat.py
+```
+
+Se a coleção do Chroma estiver vazia, o chat indexa `data/amostra.txt` antes de começar. Depois lê perguntas até você digitar `sair`, `exit` ou `quit`. Para cada pergunta, imprime a resposta e as fontes usadas. Uma linha vazia só pede outra pergunta.
