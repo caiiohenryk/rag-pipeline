@@ -40,3 +40,16 @@ python src/retrieve.py "Qual é o endereço da biblioteca?"
 ```
 
 O script transforma a pergunta em vetor e pede ao Chroma os pedaços mais próximos. Sem argumento, usa a pergunta padrão sobre o wifi. Ele imprime o texto, a fonte, o índice do pedaço e a distância. Se a coleção estiver vazia, avisa para rodar `python src/store.py` antes.
+
+## Passo 6 — gerar a resposta com o Ollama
+
+O Ollama precisa estar em execução. Este passo usa o modelo local `qwen3:1.7b`. Os valores padrão estão em `.env.example`:
+
+```bash
+export OLLAMA_HOST=http://127.0.0.1:11434
+export OLLAMA_MODEL=qwen3:1.7b
+python src/generate.py
+python src/generate.py "Qual é o endereço da biblioteca?"
+```
+
+O script busca os pedaços mais próximos, pede ao modelo para responder só com esses trechos e cita a fonte e o índice do pedaço. Ele imprime a resposta e as fontes usadas. Se o Ollama estiver parado ou o modelo faltar, mostra um erro em português.
