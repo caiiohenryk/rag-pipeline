@@ -4,12 +4,13 @@ Este repositório é o projeto do Dia 1: um chatbot RAG básico.
 
 Os próximos passos serão adicionados um de cada vez.
 
-## Passo 2 — carregar e dividir o texto
+## Passo 3 — gerar embeddings
 
 Com o ambiente virtual ativo, na pasta do projeto:
 
 ```bash
-python src/chunk.py
+pip install -r requirements.txt
+python src/embed.py
 ```
 
-O script lê `data/amostra.txt` e imprime cada pedaço com o índice. O tamanho do pedaço é 400 caracteres e a sobreposição é 80.
+O script lê `data/amostra.txt`, divide o texto em pedaços e gera um vetor para cada pedaço. Ele imprime o nome do modelo, a quantidade de pedaços e a dimensão do vetor.
