@@ -6,7 +6,7 @@ O fluxo do dia 1 é: carregar o TXT, dividir em pedaços, gerar embeddings com S
 
 ![Arquitetura do chatbot RAG do Dia 1](docs/arquitetura.png)
 
-Arquitetura do Dia 1: o TXT é carregado, dividido e vetorizado; o Chroma guarda os pedaços; o chat busca os trechos próximos e o Ollama `qwen3:1.7b` responde citando a fonte.
+Arquitetura do Dia 1: o documento TXT passa pelo Python, vira embeddings com Sentence Transformers e fica no Chroma. A pergunta é respondida pelo Ollama `qwen3:1.7b` com os trechos guardados no Chroma.
 
 ## Preparação
 
