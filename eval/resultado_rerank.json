@@ -1,0 +1,132 @@
+{
+  "resumo": {
+    "versao": "rerank",
+    "perguntas": 15,
+    "recall_at_5": 1.0,
+    "mrr": 0.9111,
+    "tempo_medio_s": 0.4377,
+    "acertos": 15
+  },
+  "perguntas": [
+    {
+      "id": 1,
+      "tipo": "fato",
+      "pergunta": "Qual é o endereço da Biblioteca Aurora?",
+      "rank": 1,
+      "hit": true,
+      "tempo_s": 0.7826
+    },
+    {
+      "id": 2,
+      "tipo": "fato",
+      "pergunta": "Qual é o valor da multa por atraso?",
+      "rank": 1,
+      "hit": true,
+      "tempo_s": 0.4481
+    },
+    {
+      "id": 3,
+      "tipo": "fato",
+      "pergunta": "Quem é a bibliotecária do acervo infantil?",
+      "rank": 1,
+      "hit": true,
+      "tempo_s": 0.3426
+    },
+    {
+      "id": 4,
+      "tipo": "fato",
+      "pergunta": "Quantos lugares tem a sala de estudos do terceiro andar?",
+      "rank": 1,
+      "hit": true,
+      "tempo_s": 0.3837
+    },
+    {
+      "id": 5,
+      "tipo": "fato",
+      "pergunta": "Qual é o prazo do empréstimo padrão?",
+      "rank": 1,
+      "hit": true,
+      "tempo_s": 0.2579
+    },
+    {
+      "id": 6,
+      "tipo": "fato",
+      "pergunta": "Qual documento de residência é aceito no cadastro?",
+      "rank": 1,
+      "hit": true,
+      "tempo_s": 0.2449
+    },
+    {
+      "id": 7,
+      "tipo": "codigo",
+      "pergunta": "O que significa o erro ERR-4032?",
+      "rank": 1,
+      "hit": true,
+      "tempo_s": 0.7417
+    },
+    {
+      "id": 8,
+      "tipo": "codigo",
+      "pergunta": "Para que serve o código COL-HIST-PE?",
+      "rank": 1,
+      "hit": true,
+      "tempo_s": 0.5418
+    },
+    {
+      "id": 9,
+      "tipo": "codigo",
+      "pergunta": "O que o leitor deve informar quando o aplicativo Aurora Digital falha no login?",
+      "rank": 1,
+      "hit": true,
+      "tempo_s": 0.6896
+    },
+    {
+      "id": 10,
+      "tipo": "parafrase",
+      "pergunta": "Como se chama a rede sem fio disponível para quem frequenta a biblioteca?",
+      "rank": 1,
+      "hit": true,
+      "tempo_s": 0.0818
+    },
+    {
+      "id": 11,
+      "tipo": "parafrase",
+      "pergunta": "Posso estender o prazo de um livro que já peguei emprestado?",
+      "rank": 3,
+      "hit": true,
+      "tempo_s": 0.1613
+    },
+    {
+      "id": 12,
+      "tipo": "parafrase",
+      "pergunta": "Crianças com menos de 14 anos conseguem tirar a carteirinha sozinhas?",
+      "rank": 1,
+      "hit": true,
+      "tempo_s": 0.4783
+    },
+    {
+      "id": 13,
+      "tipo": "fato",
+      "pergunta": "Em que dia a senha do wifi é trocada?",
+      "rank": 1,
+      "hit": true,
+      "tempo_s": 0.5671
+    },
+    {
+      "id": 14,
+      "tipo": "fato",
+      "pergunta": "Quantos e-books cada leitor pode manter ao mesmo tempo?",
+      "rank": 1,
+      "hit": true,
+      "tempo_s": 0.4124
+    },
+    {
+      "id": 15,
+      "tipo": "fato",
+      "pergunta": "O que acontece na reincidência de quem descumpre as regras de conduta?",
+      "rank": 3,
+      "hit": true,
+      "tempo_s": 0.4311
+    }
+  ]
+}

@@ -4,9 +4,9 @@ import sys
 import urllib.error
 import urllib.request
 
+from db import connect, ensure_schema
 from embed import load_model
-from retrieve import DEFAULT_QUESTION, retrieve
-from store import open_collection
+from retrieve_hybrid import DEFAULT_QUESTION, retrieve_hybrid
 
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:1.7b")
@@ -93,10 +93,11 @@ def format_sources(chunks):
 if __name__ == "__main__":
     question = " ".join(sys.argv[1:]).strip() or DEFAULT_QUESTION
 
-    collection = open_collection()
     try:
+        conn = connect()
+        ensure_schema(conn)
         embed_model = load_model()
-        chunks = retrieve(question, embed_model, collection)
+        chunks = retrieve_hybrid(question, embed_model, conn)
         answer = generate_answer(question, chunks)
     except RuntimeError as error:
         print(error)
@@ -110,3 +111,4 @@ if __name__ == "__main__":
     print()
     print("Fontes usadas:")
     print(format_sources(chunks))
+    conn.close()

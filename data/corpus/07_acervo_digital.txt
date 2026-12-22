@@ -1,0 +1,5 @@
+A Biblioteca Aurora oferece 1.200 e-books na plataforma digital Aurora Digital. O acesso vale enquanto o cartão do leitor estiver ativo.
+
+Cada leitor pode manter até 2 e-books emprestados ao mesmo tempo, pelo prazo de 10 dias. E-books não geram multa em dinheiro: o atraso só impede um novo empréstimo digital até a devolução automática.
+
+O aplicativo da plataforma aparece nas lojas com o nome Aurora Digital e o identificador APP-DIG-55. Problemas de login no aplicativo devem ser relatados com esse identificador.

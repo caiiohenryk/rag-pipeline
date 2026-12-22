@@ -1,0 +1,5 @@
+O empréstimo padrão da Biblioteca Aurora é de 14 dias, e cada leitor pode levar até 3 livros por vez. A renovação pode ser feita uma única vez, por mais 7 dias, no balcão ou pelo portal do leitor.
+
+A multa por atraso é de R$ 1,50 por livro e por dia. Livros em atraso não podem ser renovados. Depois de 30 dias de atraso, o cartão do leitor fica bloqueado até a devolução e o pagamento da multa.
+
+Obras raras da coleção de história de Pernambuco não saem da biblioteca. A consulta dessas obras acontece só na sala de leitura do segundo andar, com pedido no código interno COL-HIST-PE.

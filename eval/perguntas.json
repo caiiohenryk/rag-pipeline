@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "tipo": "fato",
+    "pergunta": "Qual é o endereço da Biblioteca Aurora?",
+    "fonte_esperada": "01_apresentacao.txt",
+    "trecho_esperado": "Rua do Sol, número 48"
+  },
+  {
+    "id": 2,
+    "tipo": "fato",
+    "pergunta": "Qual é o valor da multa por atraso?",
+    "fonte_esperada": "02_emprestimos.txt",
+    "trecho_esperado": "R$ 1,50 por livro e por dia"
+  },
+  {
+    "id": 3,
+    "tipo": "fato",
+    "pergunta": "Quem é a bibliotecária do acervo infantil?",
+    "fonte_esperada": "05_equipe.txt",
+    "trecho_esperado": "Helena Duarte"
+  },
+  {
+    "id": 4,
+    "tipo": "fato",
+    "pergunta": "Quantos lugares tem a sala de estudos do terceiro andar?",
+    "fonte_esperada": "04_espacos.txt",
+    "trecho_esperado": "40 lugares"
+  },
+  {
+    "id": 5,
+    "tipo": "fato",
+    "pergunta": "Qual é o prazo do empréstimo padrão?",
+    "fonte_esperada": "02_emprestimos.txt",
+    "trecho_esperado": "14 dias"
+  },
+  {
+    "id": 6,
+    "tipo": "fato",
+    "pergunta": "Qual documento de residência é aceito no cadastro?",
+    "fonte_esperada": "06_cadastro.txt",
+    "trecho_esperado": "comprovante de residência no Recife emitido há no máximo 90 dias"
+  },
+  {
+    "id": 7,
+    "tipo": "codigo",
+    "pergunta": "O que significa o erro ERR-4032?",
+    "fonte_esperada": "03_sistemas.txt",
+    "trecho_esperado": "ERR-4032"
+  },
+  {
+    "id": 8,
+    "tipo": "codigo",
+    "pergunta": "Para que serve o código COL-HIST-PE?",
+    "fonte_esperada": "02_emprestimos.txt",
+    "trecho_esperado": "COL-HIST-PE"
+  },
+  {
+    "id": 9,
+    "tipo": "codigo",
+    "pergunta": "O que o leitor deve informar quando o aplicativo Aurora Digital falha no login?",
+    "fonte_esperada": "07_acervo_digital.txt",
+    "trecho_esperado": "APP-DIG-55"
+  },
+  {
+    "id": 10,
+    "tipo": "parafrase",
+    "pergunta": "Como se chama a rede sem fio disponível para quem frequenta a biblioteca?",
+    "fonte_esperada": "04_espacos.txt",
+    "trecho_esperado": "Aurora-Leitores"
+  },
+  {
+    "id": 11,
+    "tipo": "parafrase",
+    "pergunta": "Posso estender o prazo de um livro que já peguei emprestado?",
+    "fonte_esperada": "02_emprestimos.txt",
+    "trecho_esperado": "renovação pode ser feita uma única vez"
+  },
+  {
+    "id": 12,
+    "tipo": "parafrase",
+    "pergunta": "Crianças com menos de 14 anos conseguem tirar a carteirinha sozinhas?",
+    "fonte_esperada": "06_cadastro.txt",
+    "trecho_esperado": "Menores de 14 anos só se cadastram com um responsável presente"
+  },
+  {
+    "id": 13,
+    "tipo": "fato",
+    "pergunta": "Em que dia a senha do wifi é trocada?",
+    "fonte_esperada": "04_espacos.txt",
+    "trecho_esperado": "senha muda toda segunda-feira"
+  },
+  {
+    "id": 14,
+    "tipo": "fato",
+    "pergunta": "Quantos e-books cada leitor pode manter ao mesmo tempo?",
+    "fonte_esperada": "07_acervo_digital.txt",
+    "trecho_esperado": "até 2 e-books emprestados ao mesmo tempo"
+  },
+  {
+    "id": 15,
+    "tipo": "fato",
+    "pergunta": "O que acontece na reincidência de quem descumpre as regras de conduta?",
+    "fonte_esperada": "08_regras_conduta.txt",
+    "trecho_esperado": "cartão pode ser suspenso por 15 dias"
+  }
+]

@@ -1,12 +1,14 @@
-# Chatbot RAG básico — Dia 1
+# Chatbot RAG — Dias 1 e 2
 
-Este repositório é o projeto do Dia 1: um chatbot RAG básico.
+Este repositório é o assistente que cresce ao longo do plano de estudos.
 
-O fluxo do dia 1 é: carregar o TXT, dividir em pedaços, gerar embeddings com Sentence Transformers, guardar no Chroma, buscar os trechos mais próximos e responder com o Ollama, citando a fonte.
+O Dia 1 carrega um TXT, divide em pedaços, gera embeddings, guarda no Chroma, busca os trechos mais próximos e responde com o Ollama, citando a fonte.
 
-![Arquitetura do chatbot RAG do Dia 1](docs/arquitetura.png)
+O Dia 2 migra os trechos para PostgreSQL + PGVector, mede a busca só vetorial, acrescenta full-text com RRF e testa rerank. A tabela das três versões está em `eval/comparacao.md`. Neste teste, a busca híbrida teve o melhor MRR, e o chat passou a usá-la.
 
-Arquitetura do Dia 1: o documento TXT passa pelo Python, vira embeddings com Sentence Transformers e fica no Chroma. A pergunta é respondida pelo Ollama `qwen3:1.7b` com os trechos guardados no Chroma.
+![Arquitetura do chatbot RAG híbrido do Dia 2](docs/arquitetura.png)
+
+Arquitetura atual: os documentos TXT passam pelo Python, viram embeddings com Sentence Transformers e ficam no PostgreSQL + PGVector. Na consulta, o Python faz busca vetorial e busca léxica, junta os rankings com RRF e o Ollama `qwen3:1.7b` responde citando a fonte. O diagrama editável está em `docs/arquitetura.drawio`. A versão do Dia 1, com Chroma, ficou em `docs/arquitetura-dia1.png`.
 
 ## Preparação
 
@@ -17,6 +19,15 @@ pip install -r requirements.txt
 ```
 
 O Ollama precisa estar em execução. Este projeto usa o modelo local `qwen3:1.7b`. Os valores padrão estão em `.env.example`.
+
+Para o Dia 2, suba o PostgreSQL com PGVector:
+
+```bash
+docker compose up -d
+python src/store_pg.py
+```
+
+O banco fica em `127.0.0.1:5433`, para não conflitar com um Postgres local na porta 5432.
 
 ## Passo 2 — carregar e dividir o texto
 
@@ -69,3 +80,16 @@ python src/chat.py
 ```
 
 Se a coleção do Chroma estiver vazia, o chat indexa `data/amostra.txt` antes de começar. Depois lê perguntas até você digitar `sair`, `exit` ou `quit`. Para cada pergunta, imprime a resposta e as fontes usadas. Uma linha vazia só pede outra pergunta.
+
+## Dia 2 — busca híbrida e medição
+
+```bash
+python src/evaluate.py vetorial
+python src/evaluate.py hibrida
+python src/evaluate.py rerank
+python src/compare.py
+python src/generate.py "O que significa o erro ERR-4032?"
+python src/chat.py
+```
+
+A avaliação grava `eval/resultado_vetorial.json`, `eval/resultado_hibrida.json` e `eval/resultado_rerank.json`. O chat do Dia 2 busca no PGVector com a versão híbrida.

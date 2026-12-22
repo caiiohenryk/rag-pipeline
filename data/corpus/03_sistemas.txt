@@ -1,0 +1,5 @@
+O portal do leitor da Biblioteca Aurora usa o código de acesso LIB-PORTAL-09. A senha inicial é enviada no cadastro e deve ser trocada no primeiro acesso.
+
+Quando o cartão do leitor está bloqueado, o terminal de autoatendimento mostra o erro ERR-4032. Nesse caso o leitor deve ir à recepção com documento oficial. O desbloqueio só ocorre depois da devolução dos livros e do pagamento da multa.
+
+Se o portal ficar fora do ar, a equipe registra o incidente com o código INC-PORTAL-17 e o atendimento de empréstimo volta a ser só presencial.

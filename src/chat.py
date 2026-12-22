@@ -1,39 +1,31 @@
-from chunk import chunk_text
-from embed import embed_chunks, load_model
+from db import connect, ensure_schema
+from embed import load_model
 from generate import OLLAMA_MODEL, format_sources, generate_answer
-from load import load_txt
-from retrieve import retrieve
-from store import PROJECT_ROOT, open_collection, upsert_chunks
+from retrieve_hybrid import retrieve_hybrid
+from store_pg import count_chunks, ingest_corpus
 
 EXIT_WORDS = {"sair", "exit", "quit"}
 
 
-def ingest_sample(collection, model):
-    sample_path = PROJECT_ROOT / "data" / "amostra.txt"
-    text = load_txt(sample_path)
-    chunks = chunk_text(text)
-    vectors = embed_chunks(chunks, model)
-    return upsert_chunks(collection, sample_path.name, chunks, vectors)
-
-
-def answer_question(question, model, collection):
-    chunks = retrieve(question, model, collection)
+def answer_question(question, model, conn):
+    chunks = retrieve_hybrid(question, model, conn)
     answer = generate_answer(question, chunks)
     return answer, chunks
 
 
 if __name__ == "__main__":
-    collection = open_collection()
     try:
+        conn = connect()
+        ensure_schema(conn)
         model = load_model()
-        if collection.count() == 0:
-            stored = ingest_sample(collection, model)
-            print(f"Coleção vazia: indexei data/amostra.txt ({stored} pedaços).")
+        if count_chunks(conn) == 0:
+            files, stored = ingest_corpus(conn, model)
+            print(f"Tabela vazia: indexei {files} arquivos ({stored} pedaços).")
     except RuntimeError as error:
         print(error)
         raise SystemExit(1)
 
-    print(f"Chat RAG. Modelo: {OLLAMA_MODEL}")
+    print(f"Chat RAG híbrido. Modelo: {OLLAMA_MODEL}")
     print("Digite uma pergunta, ou sair / exit / quit para encerrar.")
     print()
 
@@ -52,7 +44,7 @@ if __name__ == "__main__":
             break
 
         try:
-            answer, chunks = answer_question(question, model, collection)
+            answer, chunks = answer_question(question, model, conn)
         except RuntimeError as error:
             print(error)
             continue
@@ -64,3 +56,5 @@ if __name__ == "__main__":
         print("Fontes usadas:")
         print(format_sources(chunks))
         print()
+
+    conn.close()

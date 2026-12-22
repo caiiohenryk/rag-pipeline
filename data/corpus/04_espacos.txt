@@ -1,0 +1,5 @@
+A sala de estudos do terceiro andar tem 40 lugares e exige reserva com um dia de antecedência. A reserva usa o código interno RSV-SALA-3 e pode ser feita na recepção ou pelo portal.
+
+O wifi da biblioteca se chama Aurora-Leitores e a senha muda toda segunda-feira. A senha da semana fica impressa no comprovante de cadastro e também é informada na recepção.
+
+O auditório do térreo tem 80 lugares. Eventos externos precisam do formulário EVT-AUD-04, protocolado com pelo menos 10 dias de antecedência.
