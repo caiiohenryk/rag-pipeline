@@ -1,0 +1,515 @@
+{
+  "modelo": "qwen3:8b",
+  "aceitas": [
+    {
+      "origem": "Biblioteca Municipal de Recife Aurora",
+      "tipo_origem": "Local",
+      "relacao": "FICA_EM",
+      "destino": "Rua do Sol",
+      "tipo_destino": "Local",
+      "source": "01_apresentacao.txt",
+      "chunk_index": 0,
+      "trecho": "A Biblioteca Municipal de Recife Aurora fica na Rua do Sol, número 48, no bairro da Boa Vista. Ela abriu em 12 de março de 1998 e funciona de segunda a sábado, das 8h às 18h. Aos domingos a biblioteca permanece fechada. O telefone da recepção é (81) 3333-2040."
+    },
+    {
+      "origem": "Biblioteca Municipal de Recife Aurora",
+      "tipo_origem": "Local",
+      "relacao": "FICA_EM",
+      "destino": "bairro da Boa Vista",
+      "tipo_destino": "Local",
+      "source": "01_apresentacao.txt",
+      "chunk_index": 0,
+      "trecho": "A Biblioteca Municipal de Recife Aurora fica na Rua do Sol, número 48, no bairro da Boa Vista. Ela abriu em 12 de março de 1998 e funciona de segunda a sábado, das 8h às 18h. Aos domingos a biblioteca permanece fechada. O telefone da recepção é (81) 3333-2040."
+    },
+    {
+      "origem": "acervo",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "01_apresentacao.txt",
+      "chunk_index": 0,
+      "trecho": "O acervo tem 18 mil livros, sendo 2.400 títulos infantis no andar térreo. O segundo andar guarda a coleção de história de Pernambuco, com 650 volumes. O diretor atual é Marcos Vieira, que assumiu o cargo em janeiro de 2022."
+    },
+    {
+      "origem": "títulos infantis",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "andar térreo",
+      "tipo_destino": "Local",
+      "source": "01_apresentacao.txt",
+      "chunk_index": 0,
+      "trecho": "O acervo tem 18 mil livros, sendo 2.400 títulos infantis no andar térreo. O segundo andar guarda a coleção de história de Pernambuco, com 650 volumes. O diretor atual é Marcos Vieira, que assumiu o cargo em janeiro de 2022."
+    },
+    {
+      "origem": "coleção de história de Pernambuco",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "segundo andar",
+      "tipo_destino": "Local",
+      "source": "01_apresentacao.txt",
+      "chunk_index": 0,
+      "trecho": "O acervo tem 18 mil livros, sendo 2.400 títulos infantis no andar térreo. O segundo andar guarda a coleção de história de Pernambuco, com 650 volumes. O diretor atual é Marcos Vieira, que assumiu o cargo em janeiro de 2022."
+    },
+    {
+      "origem": "Marcos Vieira",
+      "tipo_origem": "Pessoa",
+      "relacao": "RESPONSAVEL_POR",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "01_apresentacao.txt",
+      "chunk_index": 1,
+      "trecho": "O acervo tem 18 mil livros, sendo 2.400 títulos infantis no andar térreo. O segundo andar guarda a coleção de história de Pernambuco, com 650 volumes. O diretor atual é Marcos Vieira, que assumiu o cargo em janeiro de 2022."
+    },
+    {
+      "origem": "Biblioteca Aurora",
+      "tipo_origem": "Local",
+      "relacao": "OFERECE",
+      "destino": "empréstimo padrão",
+      "tipo_destino": "Servico",
+      "source": "02_emprestimos.txt",
+      "chunk_index": 0,
+      "trecho": "O empréstimo padrão da Biblioteca Aurora é de 14 dias, e cada leitor pode levar até 3 livros por vez. A renovação pode ser feita uma única vez, por mais 7 dias, no balcão ou pelo portal do leitor."
+    },
+    {
+      "origem": "Biblioteca Aurora",
+      "tipo_origem": "Local",
+      "relacao": "OFERECE",
+      "destino": "renovação",
+      "tipo_destino": "Servico",
+      "source": "02_emprestimos.txt",
+      "chunk_index": 0,
+      "trecho": "O empréstimo padrão da Biblioteca Aurora é de 14 dias, e cada leitor pode levar até 3 livros por vez. A renovação pode ser feita uma única vez, por mais 7 dias, no balcão ou pelo portal do leitor."
+    },
+    {
+      "origem": "renovação",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "02_emprestimos.txt",
+      "chunk_index": 0,
+      "trecho": "O empréstimo padrão da Biblioteca Aurora é de 14 dias, e cada leitor pode levar até 3 livros por vez. A renovação pode ser feita uma única vez, por mais 7 dias, no balcão ou pelo portal do leitor."
+    },
+    {
+      "origem": "renovação",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "02_emprestimos.txt",
+      "chunk_index": 0,
+      "trecho": "O empréstimo padrão da Biblioteca Aurora é de 14 dias, e cada leitor pode levar até 3 livros por vez. A renovação pode ser feita uma única vez, por mais 7 dias, no balcão ou pelo portal do leitor."
+    },
+    {
+      "origem": "renovação",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "02_emprestimos.txt",
+      "chunk_index": 0,
+      "trecho": "O empréstimo padrão da Biblioteca Aurora é de 14 dias, e cada leitor pode levar até 3 livros por vez. A renovação pode ser feita uma única vez, por mais 7 dias, no balcão ou pelo portal do leitor."
+    },
+    {
+      "origem": "renovação",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "02_emprestimos.txt",
+      "chunk_index": 0,
+      "trecho": "O empréstimo padrão da Biblioteca Aurora é de 14 dias, e cada leitor pode levar até 3 livros por vez. A renovação pode ser feita uma única vez, por mais 7 dias, no balcão ou pelo portal do leitor."
+    },
+    {
+      "origem": "renovação",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "02_emprestimos.txt",
+      "chunk_index": 0,
+      "trecho": "O empréstimo padrão da Biblioteca Aurora é de 14 dias, e cada leitor pode levar até 3 livros por vez. A renovação pode ser feita uma única vez, por mais 7 dias, no balcão ou pelo portal do leitor."
+    },
+    {
+      "origem": "renovação",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "02_emprestimos.txt",
+      "chunk_index": 0,
+      "trecho": "O empréstimo padrão da Biblioteca Aurora é de 14 dias, e cada leitor pode levar até 3 livros por vez. A renovação pode ser feita uma única vez, por mais 7 dias, no balcão ou pelo portal do leitor."
+    },
+    {
+      "origem": "Obras raras da coleção de história de Pernambuco",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "02_emprestimos.txt",
+      "chunk_index": 1,
+      "trecho": "Obras raras da coleção de história de Pernambuco não saem da biblioteca. A consulta dessas obras acontece só na sala de leitura do segundo andar, com pedido no código interno COL-HIST-PE."
+    },
+    {
+      "origem": "consulta dessas obras",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "sala de leitura do segundo andar",
+      "tipo_destino": "Local",
+      "source": "02_emprestimos.txt",
+      "chunk_index": 1,
+      "trecho": "Obras raras da coleção de história de Pernambuco não saem da biblioteca. A consulta dessas obras acontece só na sala de leitura do segundo andar, com pedido no código interno COL-HIST-PE."
+    },
+    {
+      "origem": "sala de leitura do segundo andar",
+      "tipo_origem": "Local",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "02_emprestimos.txt",
+      "chunk_index": 1,
+      "trecho": "Obras raras da coleção de história de Pernambuco não saem da biblioteca. A consulta dessas obras acontece só na sala de leitura do segundo andar, com pedido no código interno COL-HIST-PE."
+    },
+    {
+      "origem": "consulta dessas obras",
+      "tipo_origem": "Servico",
+      "relacao": "USA_CODIGO",
+      "destino": "COL-HIST-PE",
+      "tipo_destino": "Codigo",
+      "source": "02_emprestimos.txt",
+      "chunk_index": 1,
+      "trecho": "Obras raras da coleção de história de Pernambuco não saem da biblioteca. A consulta dessas obras acontece só na sala de leitura do segundo andar, com pedido no código interno COL-HIST-PE."
+    },
+    {
+      "origem": "portal do leitor",
+      "tipo_origem": "Servico",
+      "relacao": "USA_CODIGO",
+      "destino": "LIB-PORTAL-09",
+      "tipo_destino": "Codigo",
+      "source": "03_sistemas.txt",
+      "chunk_index": 0,
+      "trecho": "O portal do leitor da Biblioteca Aurora usa o código de acesso LIB-PORTAL-09. A senha inicial é enviada no cadastro e deve ser trocada no primeiro acesso."
+    },
+    {
+      "origem": "portal do leitor",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "03_sistemas.txt",
+      "chunk_index": 0,
+      "trecho": "O portal do leitor da Biblioteca Aurora usa o código de acesso LIB-PORTAL-09. A senha inicial é enviada no cadastro e deve ser trocada no primeiro acesso."
+    },
+    {
+      "origem": "terminal de autoatendimento",
+      "tipo_origem": "Local",
+      "relacao": "USA_CODIGO",
+      "destino": "ERR-4032",
+      "tipo_destino": "Codigo",
+      "source": "03_sistemas.txt",
+      "chunk_index": 0,
+      "trecho": "Quando o cartão do leitor está bloqueado, o terminal de autoatendimento mostra o erro ERR-4032. Nesse caso o leitor deve ir à recepção com documento oficial. O desbloqueio só ocorre depois da devolução dos livros e do pagamento da multa."
+    },
+    {
+      "origem": "terminal de autoatendimento",
+      "tipo_origem": "Local",
+      "relacao": "OFERECE",
+      "destino": "desbloqueio",
+      "tipo_destino": "Servico",
+      "source": "03_sistemas.txt",
+      "chunk_index": 0,
+      "trecho": "Quando o cartão do leitor está bloqueado, o terminal de autoatendimento mostra o erro ERR-4032. Nesse caso o leitor deve ir à recepção com documento oficial. O desbloqueio só ocorre depois da devolução dos livros e do pagamento da multa."
+    },
+    {
+      "origem": "desbloqueio",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "03_sistemas.txt",
+      "chunk_index": 0,
+      "trecho": "Quando o cartão do leitor está bloqueado, o terminal de autoatendimento mostra o erro ERR-4032. Nesse caso o leitor deve ir à recepção com documento oficial. O desbloqueio só ocorre depois da devolução dos livros e do pagamento da multa."
+    },
+    {
+      "origem": "recepção",
+      "tipo_origem": "Local",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "03_sistemas.txt",
+      "chunk_index": 0,
+      "trecho": "Quando o cartão do leitor está bloqueado, o terminal de autoatendimento mostra o erro ERR-4032. Nesse caso o leitor deve ir à recepção com documento oficial. O desbloqueio só ocorre depois da devolução dos livros e do pagamento da multa."
+    },
+    {
+      "origem": "portal",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "03_sistemas.txt",
+      "chunk_index": 0,
+      "trecho": "Se o portal ficar fora do ar, a equipe registra o incidente com o código INC-PORTAL-17 e o atendimento de empréstimo volta a ser só presencial."
+    },
+    {
+      "origem": "incidente",
+      "tipo_origem": "Servico",
+      "relacao": "USA_CODIGO",
+      "destino": "INC-PORTAL-17",
+      "tipo_destino": "Codigo",
+      "source": "03_sistemas.txt",
+      "chunk_index": 1,
+      "trecho": "Se o portal ficar fora do ar, a equipe registra o incidente com o código INC-PORTAL-17 e o atendimento de empréstimo volta a ser só presencial."
+    },
+    {
+      "origem": "atendimento de empréstimo",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "03_sistemas.txt",
+      "chunk_index": 1,
+      "trecho": "Se o portal ficar fora do ar, a equipe registra o incidente com o código INC-PORTAL-17 e o atendimento de empréstimo volta a ser só presencial."
+    },
+    {
+      "origem": "sala de estudos do terceiro andar",
+      "tipo_origem": "Local",
+      "relacao": "OFERECE",
+      "destino": "reserva",
+      "tipo_destino": "Servico",
+      "source": "04_espacos.txt",
+      "chunk_index": 0,
+      "trecho": "A sala de estudos do terceiro andar tem 40 lugares e exige reserva com um dia de antecedência. A reserva usa o código interno RSV-SALA-3 e pode ser feita na recepção ou pelo portal."
+    },
+    {
+      "origem": "reserva",
+      "tipo_origem": "Servico",
+      "relacao": "USA_CODIGO",
+      "destino": "RSV-SALA-3",
+      "tipo_destino": "Codigo",
+      "source": "04_espacos.txt",
+      "chunk_index": 0,
+      "trecho": "A sala de estudos do terceiro andar tem 40 lugares e exige reserva com um dia de antecedência. A reserva usa o código interno RSV-SALA-3 e pode ser feita na recepção ou pelo portal."
+    },
+    {
+      "origem": "reserva",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "04_espacos.txt",
+      "chunk_index": 0,
+      "trecho": "A sala de estudos do terceiro andar tem 40 lugares e exige reserva com um dia de antecedência. A reserva usa o código interno RSV-SALA-3 e pode ser feita na recepção ou pelo portal."
+    },
+    {
+      "origem": "wifi da biblioteca",
+      "tipo_origem": "Servico",
+      "relacao": "USA_CODIGO",
+      "destino": "AURORA-LEITORES",
+      "tipo_destino": "Codigo",
+      "source": "04_espacos.txt",
+      "chunk_index": 0,
+      "trecho": "O wifi da biblioteca se chama Aurora-Leitores e a senha muda toda segunda-feira. A senha da semana fica impressa no comprovante de cadastro e também é informada na recepção."
+    },
+    {
+      "origem": "senha da semana",
+      "tipo_origem": "Servico",
+      "relacao": "USA_CODIGO",
+      "destino": "AURORA-LEITORES",
+      "tipo_destino": "Codigo",
+      "source": "04_espacos.txt",
+      "chunk_index": 0,
+      "trecho": "O wifi da biblioteca se chama Aurora-Leitores e a senha muda toda segunda-feira. A senha da semana fica impressa no comprovante de cadastro e também é informada na recepção."
+    },
+    {
+      "origem": "comprovante de cadastro",
+      "tipo_origem": "Local",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "04_espacos.txt",
+      "chunk_index": 0,
+      "trecho": "O wifi da biblioteca se chama Aurora-Leitores e a senha muda toda segunda-feira. A senha da semana fica impressa no comprovante de cadastro e também é informada na recepção."
+    },
+    {
+      "origem": "recepção",
+      "tipo_origem": "Local",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "04_espacos.txt",
+      "chunk_index": 0,
+      "trecho": "O wifi da biblioteca se chama Aurora-Leitores e a senha muda toda segunda-feira. A senha da semana fica impressa no comprovante de cadastro e também é informada na recepção."
+    },
+    {
+      "origem": "auditório do térreo",
+      "tipo_origem": "Local",
+      "relacao": "USA_CODIGO",
+      "destino": "EVT-AUD-04",
+      "tipo_destino": "Codigo",
+      "source": "04_espacos.txt",
+      "chunk_index": 1,
+      "trecho": "O auditório do térreo tem 80 lugares. Eventos externos precisam do formulário EVT-AUD-04, protocolado com pelo menos 10 dias de antecedência."
+    },
+    {
+      "origem": "Eventos externos",
+      "tipo_origem": "Servico",
+      "relacao": "USA_CODIGO",
+      "destino": "EVT-AUD-04",
+      "tipo_destino": "Codigo",
+      "source": "04_espacos.txt",
+      "chunk_index": 1,
+      "trecho": "O auditório do térreo tem 80 lugares. Eventos externos precisam do formulário EVT-AUD-04, protocolado com pelo menos 10 dias de antecedência."
+    },
+    {
+      "origem": "Helena Duarte",
+      "tipo_origem": "Pessoa",
+      "relacao": "RESPONSAVEL_POR",
+      "destino": "acervo infantil",
+      "tipo_destino": "Servico",
+      "source": "05_equipe.txt",
+      "chunk_index": 0,
+      "trecho": "A bibliotecária responsável pelo acervo infantil é Helena Duarte. Ela atende no térreo, de terça a sábado, das 9h às 16h."
+    },
+    {
+      "origem": "Helena Duarte",
+      "tipo_origem": "Pessoa",
+      "relacao": "DIRIGE",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "05_equipe.txt",
+      "chunk_index": 0,
+      "trecho": "A bibliotecária responsável pelo acervo infantil é Helena Duarte. Ela atende no térreo, de terça a sábado, das 9h às 16h."
+    },
+    {
+      "origem": "acervo infantil",
+      "tipo_origem": "Servico",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "05_equipe.txt",
+      "chunk_index": 0,
+      "trecho": "A bibliotecária responsável pelo acervo infantil é Helena Duarte. Ela atende no térreo, de terça a sábado, das 9h às 16h."
+    },
+    {
+      "origem": "Marcos Vieira",
+      "tipo_origem": "Pessoa",
+      "relacao": "RESPONSAVEL_POR",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "05_equipe.txt",
+      "chunk_index": 0,
+      "trecho": "O diretor atual é Marcos Vieira. Pedidos de visita escolar devem ser enviados para a coordenação, com o código VIS-ESC-11, e precisam de confirmação da direção."
+    },
+    {
+      "origem": "Pedidos de visita escolar",
+      "tipo_origem": "Servico",
+      "relacao": "USA_CODIGO",
+      "destino": "VIS-ESC-11",
+      "tipo_destino": "Codigo",
+      "source": "05_equipe.txt",
+      "chunk_index": 0,
+      "trecho": "O diretor atual é Marcos Vieira. Pedidos de visita escolar devem ser enviados para a coordenação, com o código VIS-ESC-11, e precisam de confirmação da direção."
+    },
+    {
+      "origem": "sala de estudos",
+      "tipo_origem": "Local",
+      "relacao": "FICA_EM",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "05_equipe.txt",
+      "chunk_index": 1,
+      "trecho": "A manutenção predial é feita pela empresa Recife Predial Serviços. Chamados urgentes, como falta de energia na sala de estudos, usam o ramal interno 214."
+    }
+  ],
+  "rejeitadas": [
+    {
+      "origem": "leitor",
+      "tipo_origem": "Pessoa",
+      "relacao": "RESPONSAVEL_POR",
+      "destino": "desbloqueio",
+      "tipo_destino": "Servico",
+      "source": "03_sistemas.txt",
+      "chunk_index": 0,
+      "trecho": "Quando o cartão do leitor está bloqueado, o terminal de autoatendimento mostra o erro ERR-4032. Nesse caso o leitor deve ir à recepção com documento oficial. O desbloqueio só ocorre depois da devolução dos livros e do pagamento da multa.",
+      "motivo": "origem não é nome próprio"
+    },
+    {
+      "origem": "leitor",
+      "tipo_origem": "Pessoa",
+      "relacao": "RESPONSAVEL_POR",
+      "destino": "devolução dos livros",
+      "tipo_destino": "Servico",
+      "source": "03_sistemas.txt",
+      "chunk_index": 0,
+      "trecho": "Quando o cartão do leitor está bloqueado, o terminal de autoatendimento mostra o erro ERR-4032. Nesse caso o leitor deve ir à recepção com documento oficial. O desbloqueio só ocorre depois da devolução dos livros e do pagamento da multa.",
+      "motivo": "origem não é nome próprio"
+    },
+    {
+      "origem": "leitor",
+      "tipo_origem": "Pessoa",
+      "relacao": "RESPONSAVEL_POR",
+      "destino": "pagamento da multa",
+      "tipo_destino": "Servico",
+      "source": "03_sistemas.txt",
+      "chunk_index": 0,
+      "trecho": "Quando o cartão do leitor está bloqueado, o terminal de autoatendimento mostra o erro ERR-4032. Nesse caso o leitor deve ir à recepção com documento oficial. O desbloqueio só ocorre depois da devolução dos livros e do pagamento da multa.",
+      "motivo": "origem não é nome próprio"
+    },
+    {
+      "origem": "leitor",
+      "tipo_origem": "Pessoa",
+      "relacao": "DIRIGE",
+      "destino": "recepção",
+      "tipo_destino": "Local",
+      "source": "03_sistemas.txt",
+      "chunk_index": 0,
+      "trecho": "Quando o cartão do leitor está bloqueado, o terminal de autoatendimento mostra o erro ERR-4032. Nesse caso o leitor deve ir à recepção com documento oficial. O desbloqueio só ocorre depois da devolução dos livros e do pagamento da multa.",
+      "motivo": "origem não é nome próprio"
+    },
+    {
+      "origem": "equipe",
+      "tipo_origem": "Pessoa",
+      "relacao": "RESPONSAVEL_POR",
+      "destino": "incidente",
+      "tipo_destino": "Servico",
+      "source": "03_sistemas.txt",
+      "chunk_index": 1,
+      "trecho": "Se o portal ficar fora do ar, a equipe registra o incidente com o código INC-PORTAL-17 e o atendimento de empréstimo volta a ser só presencial.",
+      "motivo": "origem não é nome próprio"
+    },
+    {
+      "origem": "Pedidos de visita escolar",
+      "tipo_origem": "Servico",
+      "relacao": "RESPONSAVEL_POR",
+      "destino": "Biblioteca Aurora",
+      "tipo_destino": "Local",
+      "source": "05_equipe.txt",
+      "chunk_index": 0,
+      "trecho": "O diretor atual é Marcos Vieira. Pedidos de visita escolar devem ser enviados para a coordenação, com o código VIS-ESC-11, e precisam de confirmação da direção.",
+      "motivo": "tipo de origem não permitido"
+    },
+    {
+      "origem": "Recife Predial Serviços",
+      "tipo_origem": "Servico",
+      "relacao": "OFERECE",
+      "destino": "manutenção predial",
+      "tipo_destino": "Servico",
+      "source": "05_equipe.txt",
+      "chunk_index": 0,
+      "trecho": "A manutenção predial é feita pela empresa Recife Predial Serviços. Chamados urgentes, como falta de energia na sala de estudos, usam o ramal interno 214.",
+      "motivo": "tipo de origem não permitido"
+    },
+    {
+      "origem": "Chamados urgentes",
+      "tipo_origem": "Servico",
+      "relacao": "USA_CODIGO",
+      "destino": "214",
+      "tipo_destino": "Codigo",
+      "source": "05_equipe.txt",
+      "chunk_index": 1,
+      "trecho": "A manutenção predial é feita pela empresa Recife Predial Serviços. Chamados urgentes, como falta de energia na sala de estudos, usam o ramal interno 214.",
+      "motivo": "destino não tem formato de código"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Chatbot RAG — Dias 1 e 2
+# Chatbot RAG — Dias 1 a 3
 
 Este repositório é o assistente que cresce ao longo do plano de estudos.
 
@@ -6,9 +6,11 @@ O Dia 1 carrega um TXT, divide em pedaços, gera embeddings, guarda no Chroma, b
 
 O Dia 2 migra os trechos para PostgreSQL + PGVector, mede a busca só vetorial, acrescenta full-text com RRF e testa rerank. A tabela das três versões está em `eval/comparacao.md`. Neste teste, a busca híbrida teve o melhor MRR, e o chat passou a usá-la.
 
+O Dia 3 acrescenta um grafo no Neo4j à busca híbrida (v3) e compara com a v2. A v3 acertou 10 de 10 perguntas e a v2, 9 de 10, uma diferença pequena demais para trocar o chat, que continua na v2. Os números estão em `eval/comparacao_v3.md`.
+
 ![Arquitetura do chatbot RAG híbrido do Dia 2](docs/arquitetura.png)
 
-Arquitetura atual: os documentos TXT passam pelo Python, viram embeddings com Sentence Transformers e ficam no PostgreSQL + PGVector. Na consulta, o Python faz busca vetorial e busca léxica, junta os rankings com RRF e o Ollama `qwen3:1.7b` responde citando a fonte. O diagrama editável está em `docs/arquitetura.drawio`. A versão do Dia 1, com Chroma, ficou em `docs/arquitetura-dia1.png`.
+Arquitetura do chat (v2, sem o grafo): os documentos TXT passam pelo Python, viram embeddings com Sentence Transformers e ficam no PostgreSQL + PGVector. Na consulta, o Python faz busca vetorial e busca léxica, junta os rankings com RRF e o Ollama `qwen3:1.7b` responde citando a fonte. O diagrama editável está em `docs/arquitetura.drawio`. A versão do Dia 1, com Chroma, ficou em `docs/arquitetura-dia1.png`.
 
 ## Preparação
 
@@ -93,3 +95,22 @@ python src/chat.py
 ```
 
 A avaliação grava `eval/resultado_vetorial.json`, `eval/resultado_hibrida.json` e `eval/resultado_rerank.json`. O chat do Dia 2 busca no PGVector com a versão híbrida.
+
+## Dia 3 — GraphRAG com Neo4j
+
+```bash
+docker compose up -d
+pip install -r requirements.txt
+python src/store_graph.py
+python src/retrieve_graph.py "Em que andar fica o acervo da Helena Duarte?"
+python src/evaluate_v3.py
+```
+
+O Neo4j abre em http://localhost:7474, com usuário `neo4j` e senha `ragragrag`.
+
+- `src/extract_relations.py` extrai as relações dos arquivos 01 a 05 e grava `data/grafo/relacoes.json`, com o arquivo e o pedaço de origem. O resultado já está no repositório. Para refazer, rode `ollama pull qwen3:8b` antes; a extração levou cerca de 9 minutos em um Apple M3. O `qwen3:1.7b` errou demais nessa tarefa.
+- `data/grafo/correcoes.json` guarda os ajustes aplicados às relações extraídas. Se a extração mudar e uma correção não encontrar sua relação, a carga para com um erro.
+- `src/store_graph.py` aplica as correções, une nomes equivalentes e recria o grafo.
+- `src/retrieve_graph.py` acha entidades na pergunta, segue até 2 relações e junta os pedaços de origem à busca híbrida com RRF.
+
+Entidades: Pessoa, Local, Servico e Codigo. Relações: DIRIGE, RESPONSAVEL_POR, FICA_EM, OFERECE e USA_CODIGO.

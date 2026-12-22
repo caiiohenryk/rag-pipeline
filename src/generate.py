@@ -12,13 +12,15 @@ OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/"
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:1.7b")
 
 
-def build_prompt(question, chunks):
+def build_prompt(question, chunks, facts=None):
     context_parts = []
     for chunk in chunks:
         context_parts.append(
             f"[fonte={chunk['source']} chunk={chunk['chunk_index']}]\n{chunk['text']}"
         )
     context = "\n\n".join(context_parts)
+    if facts:
+        context += "\n\nRelações do grafo:\n" + "\n".join(facts)
     return (
         "Responda somente com base nos trechos abaixo. "
         "Se a resposta não estiver neles, diga que não encontrou. "
@@ -28,7 +30,10 @@ def build_prompt(question, chunks):
     )
 
 
-def generate_answer(question, chunks, host=OLLAMA_HOST, model_name=OLLAMA_MODEL):
+def generate_answer(
+    question, chunks, host=OLLAMA_HOST, model_name=OLLAMA_MODEL, facts=None,
+    options=None,
+):
     payload = {
         "model": model_name,
         "stream": False,
@@ -36,10 +41,12 @@ def generate_answer(question, chunks, host=OLLAMA_HOST, model_name=OLLAMA_MODEL)
         "messages": [
             {
                 "role": "user",
-                "content": build_prompt(question, chunks),
+                "content": build_prompt(question, chunks, facts),
             }
         ],
     }
+    if options:
+        payload["options"] = options
     request = urllib.request.Request(
         f"{host}/api/chat",
         data=json.dumps(payload).encode("utf-8"),

@@ -1,0 +1,12 @@
+[
+  {"id": 1, "tipo": "multi-hop", "pergunta": "Quem é a responsável pelos livros que ficam no andar térreo?", "resposta_esperada": "Helena Duarte", "evidencias": [["01_apresentacao.txt", "títulos infantis no andar térreo"], ["05_equipe.txt", "Helena Duarte"]]},
+  {"id": 2, "tipo": "multi-hop", "pergunta": "Em que rua fica o lugar dirigido por Marcos Vieira?", "resposta_esperada": "Rua do Sol", "evidencias": [["01_apresentacao.txt", "Rua do Sol"], ["05_equipe.txt", "Marcos Vieira"]]},
+  {"id": 3, "tipo": "multi-hop", "pergunta": "Qual código devo informar para consultar as obras raras da coleção guardada no segundo andar?", "resposta_esperada": "COL-HIST-PE", "evidencias": [["01_apresentacao.txt", "coleção de história de Pernambuco"], ["02_emprestimos.txt", "COL-HIST-PE"]]},
+  {"id": 4, "tipo": "multi-hop", "pergunta": "Quanto custa por dia, para cada livro, a multa que preciso pagar para resolver o erro ERR-4032?", "resposta_esperada": "1,50", "evidencias": [["03_sistemas.txt", "ERR-4032"], ["02_emprestimos.txt", "R$ 1,50"]]},
+  {"id": 5, "tipo": "multi-hop", "pergunta": "Se faltar energia na sala que se reserva com o código RSV-SALA-3, qual ramal devo chamar?", "resposta_esperada": "214", "evidencias": [["04_espacos.txt", "RSV-SALA-3"], ["05_equipe.txt", "ramal interno 214"]]},
+  {"id": 6, "tipo": "simples", "pergunta": "Qual é o telefone da recepção?", "resposta_esperada": "3333-2040", "evidencias": [["01_apresentacao.txt", "3333-2040"]]},
+  {"id": 7, "tipo": "simples", "pergunta": "Quantos lugares tem o auditório?", "resposta_esperada": "80", "evidencias": [["04_espacos.txt", "80 lugares"]]},
+  {"id": 8, "tipo": "simples", "pergunta": "Que código a equipe registra quando o portal fica fora do ar?", "resposta_esperada": "INC-PORTAL-17", "evidencias": [["03_sistemas.txt", "INC-PORTAL-17"]]},
+  {"id": 9, "tipo": "simples", "pergunta": "Quanto custa a segunda via do cartão?", "resposta_esperada": "8,00", "evidencias": [["06_cadastro.txt", "R$ 8,00"]]},
+  {"id": 10, "tipo": "simples", "pergunta": "Qual código vai no pedido de visita escolar?", "resposta_esperada": "VIS-ESC-11", "evidencias": [["05_equipe.txt", "VIS-ESC-11"]]}
+]

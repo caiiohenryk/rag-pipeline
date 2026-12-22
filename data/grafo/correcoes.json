@@ -1,0 +1,12 @@
+{
+  "correcoes": [
+    {"origem": "Helena Duarte", "relacao": "DIRIGE", "destino": "Biblioteca Aurora", "acao": "remover"},
+    {"origem": "Marcos Vieira", "relacao": "RESPONSAVEL_POR", "destino": "Biblioteca Aurora", "acao": "trocar", "nova_relacao": "DIRIGE"},
+    {"origem": "comprovante de cadastro", "relacao": "FICA_EM", "destino": "Biblioteca Aurora", "acao": "remover"},
+    {"origem": "desbloqueio", "relacao": "FICA_EM", "destino": "Biblioteca Aurora", "acao": "remover"},
+    {"origem": "portal do leitor", "relacao": "FICA_EM", "destino": "Biblioteca Aurora", "acao": "remover"},
+    {"origem": "terminal de autoatendimento", "relacao": "OFERECE", "destino": "desbloqueio", "acao": "remover"},
+    {"origem": "senha da semana", "relacao": "USA_CODIGO", "destino": "AURORA-LEITORES", "acao": "remover"},
+    {"origem": "wifi da biblioteca", "relacao": "USA_CODIGO", "destino": "AURORA-LEITORES", "acao": "remover"}
+  ]
+}

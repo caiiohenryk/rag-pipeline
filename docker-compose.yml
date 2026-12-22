@@ -16,5 +16,22 @@ services:
       timeout: 5s
       retries: 10
 
+  neo4j:
+    image: neo4j:5-community
+    container_name: rag-pipeline-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/ragragrag
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "ragragrag", "RETURN 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
 volumes:
   pgvector_data:
+  neo4j_data:
