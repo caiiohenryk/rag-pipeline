@@ -1,13 +1,10 @@
-from pathlib import Path
-
 import chromadb
 
-from chunk import chunk_text
-from embed import embed_chunks, load_model
-from load import load_txt
+from rag_chatbot.config import CHROMA_DIR, SAMPLE_PATH
+from rag_chatbot.ingestion.chunk import chunk_text
+from rag_chatbot.ingestion.embed import embed_chunks, load_model
+from rag_chatbot.ingestion.load import load_txt
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-CHROMA_DIR = PROJECT_ROOT / "chroma_db"
 COLLECTION_NAME = "rag_chunks"
 
 
@@ -32,15 +29,14 @@ def upsert_chunks(collection, source_name, chunks, vectors):
 
 
 if __name__ == "__main__":
-    sample_path = PROJECT_ROOT / "data" / "amostra.txt"
-    text = load_txt(sample_path)
+    text = load_txt(SAMPLE_PATH)
     chunks = chunk_text(text)
 
     model = load_model()
     vectors = embed_chunks(chunks, model)
 
     collection = open_collection()
-    stored = upsert_chunks(collection, sample_path.name, chunks, vectors)
+    stored = upsert_chunks(collection, SAMPLE_PATH.name, chunks, vectors)
 
     print(f"Coleção: {collection.name}")
     print(f"Pedaços armazenados: {stored}")

@@ -1,8 +1,8 @@
 import json
 import re
 
-from extract_relations import ENTITY_TYPES, OUTPUT_PATH, RELATION_RULES
-from graph_db import connect_graph
+from rag_chatbot.graph.extract import ENTITY_TYPES, OUTPUT_PATH, RELATION_RULES
+from rag_chatbot.graph.db import connect_graph
 
 CORRECTIONS_PATH = OUTPUT_PATH.with_name("correcoes.json")
 ALIASES = {
@@ -22,7 +22,7 @@ def canonical_name(name):
 
 def load_relations(path=OUTPUT_PATH):
     if not path.exists():
-        raise RuntimeError("Falta o arquivo de relações. Rode python src/extract_relations.py.")
+        raise RuntimeError("Falta o arquivo de relações. Rode python -m rag_chatbot.graph.extract.")
     return json.loads(path.read_text(encoding="utf-8"))["aceitas"]
 
 

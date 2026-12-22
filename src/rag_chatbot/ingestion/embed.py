@@ -1,9 +1,8 @@
-from pathlib import Path
-
 from sentence_transformers import SentenceTransformer
 
-from chunk import chunk_text
-from load import load_txt
+from rag_chatbot.config import SAMPLE_PATH
+from rag_chatbot.ingestion.chunk import chunk_text
+from rag_chatbot.ingestion.load import load_txt
 
 MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
@@ -18,8 +17,7 @@ def embed_chunks(chunks, model):
 
 
 if __name__ == "__main__":
-    sample_path = Path(__file__).resolve().parent.parent / "data" / "amostra.txt"
-    text = load_txt(sample_path)
+    text = load_txt(SAMPLE_PATH)
     chunks = chunk_text(text)
 
     model = load_model()

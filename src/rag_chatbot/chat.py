@@ -1,8 +1,9 @@
-from db import connect, ensure_schema
-from embed import load_model
-from generate import OLLAMA_MODEL, format_sources, generate_answer
-from retrieve_hybrid import retrieve_hybrid
-from store_pg import count_chunks, ingest_corpus
+from rag_chatbot.config import OLLAMA_MODEL
+from rag_chatbot.db import connect, ensure_schema
+from rag_chatbot.ingestion.embed import load_model
+from rag_chatbot.generation.generate import format_sources, generate_answer
+from rag_chatbot.retrieval.hybrid import retrieve_hybrid
+from rag_chatbot.ingestion.store_pg import count_chunks, ingest_corpus
 
 EXIT_WORDS = {"sair", "exit", "quit"}
 

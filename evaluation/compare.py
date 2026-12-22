@@ -3,9 +3,9 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RESULT_FILES = [
-    PROJECT_ROOT / "eval" / "resultado_vetorial.json",
-    PROJECT_ROOT / "eval" / "resultado_hibrida.json",
-    PROJECT_ROOT / "eval" / "resultado_rerank.json",
+    PROJECT_ROOT / "evaluation" / "data" / "resultado_vetorial.json",
+    PROJECT_ROOT / "evaluation" / "data" / "resultado_hibrida.json",
+    PROJECT_ROOT / "evaluation" / "data" / "resultado_rerank.json",
 ]
 
 

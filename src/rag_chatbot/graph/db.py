@@ -1,11 +1,7 @@
-import os
-
 from neo4j import GraphDatabase
 from neo4j.exceptions import AuthError, ServiceUnavailable
 
-NEO4J_URI = os.environ.get("NEO4J_URI", "bolt://127.0.0.1:7687")
-NEO4J_USER = os.environ.get("NEO4J_USER", "neo4j")
-NEO4J_PASSWORD = os.environ.get("NEO4J_PASSWORD", "ragragrag")
+from rag_chatbot.config import NEO4J_PASSWORD, NEO4J_URI, NEO4J_USER
 
 
 def connect_graph():

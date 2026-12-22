@@ -1,12 +1,8 @@
-import os
-
 import psycopg
 from pgvector.psycopg import register_vector
 
-DATABASE_URL = os.environ.get(
-    "DATABASE_URL",
-    "postgresql://rag:rag@127.0.0.1:5433/rag",
-)
+from rag_chatbot.config import DATABASE_URL
+
 EMBEDDING_DIM = 384
 
 

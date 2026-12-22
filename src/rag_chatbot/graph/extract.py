@@ -1,19 +1,21 @@
 import json
-import os
 import re
 import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 
-from chunk import chunk_text
-from generate import OLLAMA_HOST
-from load import load_txt
-from store_pg import CORPUS_DIR
+from rag_chatbot.config import (
+    CORPUS_DIR,
+    EXTRACTION_MODEL,
+    GRAPH_DIR,
+    OLLAMA_HOST,
+    PROJECT_ROOT,
+)
+from rag_chatbot.ingestion.chunk import chunk_text
+from rag_chatbot.ingestion.load import load_txt
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-OUTPUT_PATH = PROJECT_ROOT / "data" / "grafo" / "relacoes.json"
+OUTPUT_PATH = GRAPH_DIR / "relacoes.json"
 SOURCE_FILES = [
     "01_apresentacao.txt",
     "02_emprestimos.txt",
@@ -22,7 +24,6 @@ SOURCE_FILES = [
     "05_equipe.txt",
 ]
 
-EXTRACTION_MODEL = os.environ.get("EXTRACTION_MODEL", "qwen3:8b")
 WORKERS = 3
 CONTEXT_ENTITY = "Biblioteca Aurora"
 CODE_PATTERN = re.compile(r"[A-Z]+(-[A-Z0-9]+)+")

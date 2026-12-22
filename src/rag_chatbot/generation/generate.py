@@ -1,15 +1,12 @@
 import json
-import os
 import sys
 import urllib.error
 import urllib.request
 
-from db import connect, ensure_schema
-from embed import load_model
-from retrieve_hybrid import DEFAULT_QUESTION, retrieve_hybrid
-
-OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
-OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:1.7b")
+from rag_chatbot.config import OLLAMA_HOST, OLLAMA_MODEL
+from rag_chatbot.db import connect, ensure_schema
+from rag_chatbot.ingestion.embed import load_model
+from rag_chatbot.retrieval.hybrid import DEFAULT_QUESTION, retrieve_hybrid
 
 
 def build_prompt(question, chunks, facts=None):

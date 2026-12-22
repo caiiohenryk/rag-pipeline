@@ -1,9 +1,9 @@
 import sys
 
-from db import connect, ensure_schema
-from embed import load_model
-from retrieve_lexical import retrieve_lexical
-from retrieve_pg import retrieve as retrieve_vector
+from rag_chatbot.db import connect, ensure_schema
+from rag_chatbot.ingestion.embed import load_model
+from rag_chatbot.retrieval.lexical import retrieve_lexical
+from rag_chatbot.retrieval.vector import retrieve as retrieve_vector
 
 DEFAULT_QUESTION = "O que significa o erro ERR-4032?"
 TOP_K = 5

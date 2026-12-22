@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 chroma_db/
 pgvector_data/
+*.egg-info/
+.pytest_cache/

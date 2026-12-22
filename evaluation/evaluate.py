@@ -3,14 +3,14 @@ import sys
 import time
 from pathlib import Path
 
-from db import connect, ensure_schema
-from embed import load_model
-from retrieve_hybrid import retrieve_hybrid
-from retrieve_pg import retrieve
-from retrieve_rerank import load_reranker, retrieve_rerank
+from rag_chatbot.db import connect, ensure_schema
+from rag_chatbot.ingestion.embed import load_model
+from rag_chatbot.retrieval.hybrid import retrieve_hybrid
+from rag_chatbot.retrieval.vector import retrieve
+from rag_chatbot.retrieval.rerank import load_reranker, retrieve_rerank
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-QUESTIONS_PATH = PROJECT_ROOT / "eval" / "perguntas.json"
+QUESTIONS_PATH = PROJECT_ROOT / "evaluation" / "data" / "perguntas.json"
 TOP_K = 5
 
 
@@ -82,7 +82,7 @@ def evaluate_search(questions, model, conn, version, top_k=TOP_K, reranker=None)
 if __name__ == "__main__":
     version = sys.argv[1] if len(sys.argv) > 1 else "vetorial"
     if version not in {"vetorial", "hibrida", "rerank"}:
-        print("Use: python src/evaluate.py vetorial|hibrida|rerank")
+        print("Use: python -m evaluation.evaluate vetorial|hibrida|rerank")
         raise SystemExit(1)
 
     questions = load_questions()
@@ -113,7 +113,7 @@ if __name__ == "__main__":
             f"rank={rank_text} tempo={row['tempo_s']:.4f}s  {row['pergunta']}"
         )
 
-    output_path = PROJECT_ROOT / "eval" / f"resultado_{version}.json"
+    output_path = PROJECT_ROOT / "evaluation" / "data" / f"resultado_{version}.json"
     output_path.write_text(
         json.dumps({"resumo": summary, "perguntas": rows}, ensure_ascii=False, indent=2)
         + "\n",

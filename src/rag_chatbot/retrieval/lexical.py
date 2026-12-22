@@ -1,6 +1,6 @@
 import sys
 
-from db import connect, ensure_schema
+from rag_chatbot.db import connect, ensure_schema
 
 DEFAULT_QUESTION = "O que significa o erro ERR-4032?"
 TOP_K = 5
@@ -20,7 +20,7 @@ def retrieve_lexical(question, conn, top_k=TOP_K):
     stored = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
     if stored == 0:
         raise RuntimeError(
-            "A tabela chunks está vazia. Rode python src/store_pg.py antes de buscar."
+            "A tabela chunks está vazia. Rode python -m rag_chatbot.ingestion.store_pg antes de buscar."
         )
 
     or_query = build_or_query(conn, question)

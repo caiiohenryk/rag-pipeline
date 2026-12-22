@@ -1,6 +1,5 @@
-from pathlib import Path
-
-from load import load_txt
+from rag_chatbot.config import SAMPLE_PATH
+from rag_chatbot.ingestion.load import load_txt
 
 CHUNK_SIZE = 400
 OVERLAP = 80
@@ -27,11 +26,10 @@ def chunk_text(text, chunk_size=CHUNK_SIZE, overlap=OVERLAP):
 
 
 if __name__ == "__main__":
-    sample_path = Path(__file__).resolve().parent.parent / "data" / "amostra.txt"
-    text = load_txt(sample_path)
+    text = load_txt(SAMPLE_PATH)
     chunks = chunk_text(text)
 
-    print(f"Arquivo: {sample_path}")
+    print(f"Arquivo: {SAMPLE_PATH}")
     print(f"Caracteres: {len(text)}")
     print(f"Pedaços: {len(chunks)} (tamanho={CHUNK_SIZE}, overlap={OVERLAP})")
     print()

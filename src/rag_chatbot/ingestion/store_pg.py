@@ -1,12 +1,10 @@
 from pathlib import Path
 
-from chunk import chunk_text
-from db import EMBEDDING_DIM, connect, ensure_schema
-from embed import embed_chunks, load_model
-from load import load_txt
-
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-CORPUS_DIR = PROJECT_ROOT / "data" / "corpus"
+from rag_chatbot.config import CORPUS_DIR
+from rag_chatbot.db import EMBEDDING_DIM, connect, ensure_schema
+from rag_chatbot.ingestion.chunk import chunk_text
+from rag_chatbot.ingestion.embed import embed_chunks, load_model
+from rag_chatbot.ingestion.load import load_txt
 
 
 def list_corpus_files(corpus_dir=CORPUS_DIR):

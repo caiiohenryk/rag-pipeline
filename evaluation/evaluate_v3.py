@@ -3,14 +3,15 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from db import connect, ensure_schema
-from embed import load_model
-from generate import OLLAMA_MODEL, generate_answer
-from graph_db import connect_graph
-from retrieve_graph import retrieve_v3
-from retrieve_hybrid import retrieve_hybrid
+from rag_chatbot.config import OLLAMA_MODEL
+from rag_chatbot.db import connect, ensure_schema
+from rag_chatbot.ingestion.embed import load_model
+from rag_chatbot.generation.generate import generate_answer
+from rag_chatbot.graph.db import connect_graph
+from rag_chatbot.graph.retrieve import retrieve_v3
+from rag_chatbot.retrieval.hybrid import retrieve_hybrid
 
-EVAL_DIR = Path(__file__).resolve().parent.parent / "eval"
+EVAL_DIR = Path(__file__).resolve().parent / "data"
 QUESTIONS_PATH = EVAL_DIR / "perguntas_v3.json"
 OUTPUT_PATH = EVAL_DIR / "resultado_v2_v3.json"
 OPTIONS = {"temperature": 0, "seed": 42}

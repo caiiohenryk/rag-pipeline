@@ -2,12 +2,12 @@ import re
 import sys
 import unicodedata
 
-from db import connect, ensure_schema
-from embed import load_model
-from graph_db import connect_graph
-from retrieve_hybrid import CANDIDATES, TOP_K, rrf_fuse
-from retrieve_lexical import retrieve_lexical
-from retrieve_pg import retrieve as retrieve_vector
+from rag_chatbot.db import connect, ensure_schema
+from rag_chatbot.ingestion.embed import load_model
+from rag_chatbot.graph.db import connect_graph
+from rag_chatbot.retrieval.hybrid import CANDIDATES, TOP_K, rrf_fuse
+from rag_chatbot.retrieval.lexical import retrieve_lexical
+from rag_chatbot.retrieval.vector import retrieve as retrieve_vector
 
 DEFAULT_QUESTION = "Em que andar fica o acervo da Helena Duarte?"
 STEM_SIZE = 5

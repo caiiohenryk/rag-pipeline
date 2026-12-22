@@ -2,9 +2,9 @@ import sys
 
 from sentence_transformers import CrossEncoder
 
-from db import connect, ensure_schema
-from embed import load_model
-from retrieve_hybrid import retrieve_hybrid
+from rag_chatbot.db import connect, ensure_schema
+from rag_chatbot.ingestion.embed import load_model
+from rag_chatbot.retrieval.hybrid import retrieve_hybrid
 
 DEFAULT_QUESTION = "O que acontece na reincidência de quem descumpre as regras de conduta?"
 TOP_K = 5

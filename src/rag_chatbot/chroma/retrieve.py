@@ -1,7 +1,7 @@
 import sys
 
-from embed import embed_chunks, load_model
-from store import open_collection
+from rag_chatbot.chroma.store import open_collection
+from rag_chatbot.ingestion.embed import embed_chunks, load_model
 
 DEFAULT_QUESTION = "Qual é o nome do wifi da biblioteca?"
 TOP_K = 3
@@ -11,7 +11,7 @@ def retrieve(question, model, collection, top_k=TOP_K):
     stored = collection.count()
     if stored == 0:
         raise RuntimeError(
-            "A coleção está vazia. Rode python src/store.py antes de buscar."
+            "A coleção está vazia. Rode python -m rag_chatbot.chroma.store antes de buscar."
         )
 
     query_vector = embed_chunks([question], model)[0].tolist()

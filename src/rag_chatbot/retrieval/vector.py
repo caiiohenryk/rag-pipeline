@@ -1,7 +1,7 @@
 import sys
 
-from db import connect, ensure_schema
-from embed import embed_chunks, load_model
+from rag_chatbot.db import connect, ensure_schema
+from rag_chatbot.ingestion.embed import embed_chunks, load_model
 
 DEFAULT_QUESTION = "Qual é o nome do wifi da biblioteca?"
 TOP_K = 5
@@ -11,7 +11,7 @@ def retrieve(question, model, conn, top_k=TOP_K):
     stored = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
     if stored == 0:
         raise RuntimeError(
-            "A tabela chunks está vazia. Rode python src/store_pg.py antes de buscar."
+            "A tabela chunks está vazia. Rode python -m rag_chatbot.ingestion.store_pg antes de buscar."
         )
 
     query_vector = embed_chunks([question], model)[0].tolist()
