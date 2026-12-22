@@ -7,7 +7,7 @@
       "perguntas": 5,
       "evidencias_completas": 4,
       "respostas_certas": 4,
-      "tempo_busca_medio_s": 0.0235
+      "tempo_busca_medio_s": 0.0147
     },
     {
       "versao": "v2",
@@ -15,7 +15,7 @@
       "perguntas": 5,
       "evidencias_completas": 5,
       "respostas_certas": 5,
-      "tempo_busca_medio_s": 0.0162
+      "tempo_busca_medio_s": 0.0137
     },
     {
       "versao": "v3",
@@ -31,7 +31,7 @@
       "perguntas": 5,
       "evidencias_completas": 5,
       "respostas_certas": 5,
-      "tempo_busca_medio_s": 0.0589
+      "tempo_busca_medio_s": 0.026
     }
   ],
   "perguntas": [
@@ -42,16 +42,16 @@
       "pergunta": "Quem é a responsável pelos livros que ficam no andar térreo?",
       "resposta_esperada": "Helena Duarte",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0136,
+      "tempo_busca_s": 0.0142,
       "pedacos": [
         "01_apresentacao.txt:0",
         "05_equipe.txt:0",
+        "02_emprestimos.txt:1",
         "04_espacos.txt:0",
-        "02_emprestimos.txt:0",
-        "01_apresentacao.txt:1"
+        "02_emprestimos.txt:0"
       ],
       "relacoes": [],
-      "resposta": "A responsável pelos livros que ficam no andar térreo é Helena Duarte, conforme indicado no trecho [fonte=01_apresentacao.txt chunk=0].",
+      "resposta": "A responsável pelos livros que ficam no andar térreo é Helena Duarte, conforme indicado no trecho [fonte=05_equipe.txt chunk=0].",
       "resposta_ok": true
     },
     {
@@ -61,13 +61,13 @@
       "pergunta": "Quem é a responsável pelos livros que ficam no andar térreo?",
       "resposta_esperada": "Helena Duarte",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0268,
+      "tempo_busca_s": 0.0252,
       "pedacos": [
         "01_apresentacao.txt:0",
         "05_equipe.txt:0",
+        "02_emprestimos.txt:1",
         "04_espacos.txt:0",
-        "02_emprestimos.txt:0",
-        "01_apresentacao.txt:1"
+        "02_emprestimos.txt:0"
       ],
       "relacoes": [
         "acervo infantil FICA_EM andar térreo (fonte=01_apresentacao.txt:0)",
@@ -77,7 +77,7 @@
         "coleção de história de Pernambuco FICA_EM segundo andar (fonte=01_apresentacao.txt:0)",
         "Eventos externos USA_CODIGO EVT-AUD-04 (fonte=04_espacos.txt:1)"
       ],
-      "resposta": "A bibliotecária responsável pelos livros que ficam no andar térreo é Helena Duarte. \n\nFonte: 05_equipe.txt, chunk=0.",
+      "resposta": "A responsável pelos livros que ficam no andar térreo é Helena Duarte. \n\nFonte: 05_equipe.txt, chunk=0.",
       "resposta_ok": true
     },
     {
@@ -87,16 +87,16 @@
       "pergunta": "Em que rua fica o lugar dirigido por Marcos Vieira?",
       "resposta_esperada": "Rua do Sol",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0147,
+      "tempo_busca_s": 0.0161,
       "pedacos": [
+        "01_apresentacao.txt:1",
         "01_apresentacao.txt:0",
         "04_espacos.txt:0",
-        "01_apresentacao.txt:1",
         "05_equipe.txt:0",
         "02_emprestimos.txt:1"
       ],
       "relacoes": [],
-      "resposta": "O lugar dirigido por Marcos Vieira fica na Rua do Sol, número 48, no bairro da Boa Vista. A fonte é [fonte=01_apresentacao.txt chunk=0].",
+      "resposta": "O lugar dirigido por Marcos Vieira fica na Rua do Sol, número 48, no bairro da Boa Vista. A fonte é 01_apresentacao.txt, chunk=0.",
       "resposta_ok": true
     },
     {
@@ -106,10 +106,10 @@
       "pergunta": "Em que rua fica o lugar dirigido por Marcos Vieira?",
       "resposta_esperada": "Rua do Sol",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0283,
+      "tempo_busca_s": 0.0285,
       "pedacos": [
-        "01_apresentacao.txt:0",
         "01_apresentacao.txt:1",
+        "01_apresentacao.txt:0",
         "05_equipe.txt:0",
         "04_espacos.txt:0",
         "02_emprestimos.txt:1"
@@ -128,7 +128,7 @@
       "pergunta": "Qual código devo informar para consultar as obras raras da coleção guardada no segundo andar?",
       "resposta_esperada": "COL-HIST-PE",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0137,
+      "tempo_busca_s": 0.015,
       "pedacos": [
         "02_emprestimos.txt:1",
         "01_apresentacao.txt:1",
@@ -147,7 +147,7 @@
       "pergunta": "Qual código devo informar para consultar as obras raras da coleção guardada no segundo andar?",
       "resposta_esperada": "COL-HIST-PE",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0257,
+      "tempo_busca_s": 0.0262,
       "pedacos": [
         "02_emprestimos.txt:1",
         "01_apresentacao.txt:0",
@@ -175,11 +175,11 @@
       "pergunta": "Quanto custa por dia, para cada livro, a multa que preciso pagar para resolver o erro ERR-4032?",
       "resposta_esperada": "1,50",
       "evidencias_ok": false,
-      "tempo_busca_s": 0.0113,
+      "tempo_busca_s": 0.0135,
       "pedacos": [
         "02_emprestimos.txt:0",
-        "07_acervo_digital.txt:0",
         "06_cadastro.txt:1",
+        "07_acervo_digital.txt:0",
         "03_sistemas.txt:1",
         "06_cadastro.txt:0"
       ],
@@ -194,18 +194,18 @@
       "pergunta": "Quanto custa por dia, para cada livro, a multa que preciso pagar para resolver o erro ERR-4032?",
       "resposta_esperada": "1,50",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0184,
+      "tempo_busca_s": 0.026,
       "pedacos": [
         "03_sistemas.txt:0",
         "02_emprestimos.txt:0",
-        "07_acervo_digital.txt:0",
         "06_cadastro.txt:1",
+        "07_acervo_digital.txt:0",
         "03_sistemas.txt:1"
       ],
       "relacoes": [
         "terminal de autoatendimento USA_CODIGO ERR-4032 (fonte=03_sistemas.txt:0)"
       ],
-      "resposta": "A multa por dia, para cada livro, que preciso pagar para resolver o erro ERR-4032 é de R$ 1,50, conforme informado no trecho:\n\n[fonte=02_emprestimos.txt chunk=0]  \n\"A multa por atraso é de R$ 1,50 por livro e por dia.\"",
+      "resposta": "A multa por atraso para cada livro, conforme mencionado no trecho [fonte=02_emprestimos.txt chunk=0], é de R$ 1,50 por livro e por dia. \n\nFonte: [fonte=02_emprestimos.txt, chunk=0]",
       "resposta_ok": true
     },
     {
@@ -215,16 +215,16 @@
       "pergunta": "Se faltar energia na sala que se reserva com o código RSV-SALA-3, qual ramal devo chamar?",
       "resposta_esperada": "214",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0644,
+      "tempo_busca_s": 0.0147,
       "pedacos": [
         "04_espacos.txt:0",
         "05_equipe.txt:1",
         "05_equipe.txt:0",
         "02_emprestimos.txt:1",
-        "08_regras_conduta.txt:1"
+        "08_regras_conduta.txt:0"
       ],
       "relacoes": [],
-      "resposta": "A resposta é: você deve chamar o ramal interno 214.\n\nFonte: [fonte=05_equipe.txt chunk=1]  \nÍndice do trecho: chunk=1",
+      "resposta": "A resposta está no trecho: [fonte=05_equipe.txt chunk=1].\n\nRamal devo chamar: 214.  \nFonte: 05_equipe.txt, chunk=1.",
       "resposta_ok": true
     },
     {
@@ -234,13 +234,13 @@
       "pergunta": "Se faltar energia na sala que se reserva com o código RSV-SALA-3, qual ramal devo chamar?",
       "resposta_esperada": "214",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0323,
+      "tempo_busca_s": 0.0258,
       "pedacos": [
         "04_espacos.txt:0",
         "05_equipe.txt:1",
         "05_equipe.txt:0",
         "02_emprestimos.txt:1",
-        "08_regras_conduta.txt:1"
+        "08_regras_conduta.txt:0"
       ],
       "relacoes": [
         "reserva FICA_EM Biblioteca Aurora (fonte=04_espacos.txt:0)",
@@ -248,7 +248,7 @@
         "sala de estudos do terceiro andar OFERECE reserva (fonte=04_espacos.txt:0)",
         "sala de estudos do terceiro andar FICA_EM Biblioteca Aurora (fonte=05_equipe.txt:1)"
       ],
-      "resposta": "A resposta está no trecho:\n\n[fonte=05_equipe.txt chunk=1]\nChamados urgentes, como falta de energia na sala de estudos, usam o ramal interno 214.\n\nFonte: 05_equipe.txt, chunk=1.",
+      "resposta": "A resposta está no trecho abaixo:\n\n[fonte=05_equipe.txt chunk=1]\nChamados urgentes, como falta de energia na sala de estudos, usam o ramal interno 214.\n\nFonte: 05_equipe.txt, chunk=1.",
       "resposta_ok": true
     },
     {
@@ -258,7 +258,7 @@
       "pergunta": "Qual é o telefone da recepção?",
       "resposta_esperada": "3333-2040",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0163,
+      "tempo_busca_s": 0.0169,
       "pedacos": [
         "04_espacos.txt:0",
         "01_apresentacao.txt:0",
@@ -277,7 +277,7 @@
       "pergunta": "Qual é o telefone da recepção?",
       "resposta_esperada": "3333-2040",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0285,
+      "tempo_busca_s": 0.0262,
       "pedacos": [
         "04_espacos.txt:0",
         "03_sistemas.txt:0",
@@ -298,7 +298,7 @@
       "pergunta": "Quantos lugares tem o auditório?",
       "resposta_esperada": "80",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0146,
+      "tempo_busca_s": 0.014,
       "pedacos": [
         "04_espacos.txt:1",
         "04_espacos.txt:0",
@@ -317,7 +317,7 @@
       "pergunta": "Quantos lugares tem o auditório?",
       "resposta_esperada": "80",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0292,
+      "tempo_busca_s": 0.0298,
       "pedacos": [
         "04_espacos.txt:1",
         "04_espacos.txt:0",
@@ -339,7 +339,7 @@
       "pergunta": "Que código a equipe registra quando o portal fica fora do ar?",
       "resposta_esperada": "INC-PORTAL-17",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0183,
+      "tempo_busca_s": 0.0132,
       "pedacos": [
         "03_sistemas.txt:1",
         "04_espacos.txt:0",
@@ -358,7 +358,7 @@
       "pergunta": "Que código a equipe registra quando o portal fica fora do ar?",
       "resposta_esperada": "INC-PORTAL-17",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0304,
+      "tempo_busca_s": 0.0264,
       "pedacos": [
         "03_sistemas.txt:0",
         "03_sistemas.txt:1",
@@ -379,16 +379,16 @@
       "pergunta": "Quanto custa a segunda via do cartão?",
       "resposta_esperada": "8,00",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.014,
+      "tempo_busca_s": 0.0118,
       "pedacos": [
         "06_cadastro.txt:1",
         "06_cadastro.txt:0",
+        "02_emprestimos.txt:0",
         "02_emprestimos.txt:1",
-        "07_acervo_digital.txt:0",
-        "04_espacos.txt:0"
+        "01_apresentacao.txt:0"
       ],
       "relacoes": [],
-      "resposta": "O custo da segunda via do cartão é de R$ 8,00, conforme informado no trecho:\n\n[fonte=06_cadastro.txt chunk=1]\n\nFonte: 06_cadastro.txt, chunk=1.",
+      "resposta": "O custo da segunda via do cartão é de R$ 8,00, conforme indicado no trecho: \n\nfonte=06_cadastro.txt chunk=1\n\nFonte: [fonte=06_cadastro.txt chunk=1]",
       "resposta_ok": true
     },
     {
@@ -398,18 +398,18 @@
       "pergunta": "Quanto custa a segunda via do cartão?",
       "resposta_esperada": "8,00",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.1555,
+      "tempo_busca_s": 0.0203,
       "pedacos": [
         "01_apresentacao.txt:0",
         "06_cadastro.txt:1",
         "06_cadastro.txt:0",
-        "02_emprestimos.txt:1",
-        "07_acervo_digital.txt:0"
+        "02_emprestimos.txt:0",
+        "02_emprestimos.txt:1"
       ],
       "relacoes": [
         "coleção de história de Pernambuco FICA_EM segundo andar (fonte=01_apresentacao.txt:0)"
       ],
-      "resposta": "O custo da segunda via do cartão é de R$ 8,00, conforme informado no trecho:\n\n[fonte=06_cadastro.txt chunk=0]\nA segunda via do cartão custa R$ 8,00 e fica pronta em até 2 dias úteis.",
+      "resposta": "A segunda via do cartão custa R$ 8,00. Fonte: [fonte=06_cadastro.txt chunk=0].",
       "resposta_ok": true
     },
     {
@@ -419,7 +419,7 @@
       "pergunta": "Qual código vai no pedido de visita escolar?",
       "resposta_esperada": "VIS-ESC-11",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0177,
+      "tempo_busca_s": 0.0128,
       "pedacos": [
         "05_equipe.txt:0",
         "03_sistemas.txt:0",
@@ -438,7 +438,7 @@
       "pergunta": "Qual código vai no pedido de visita escolar?",
       "resposta_esperada": "VIS-ESC-11",
       "evidencias_ok": true,
-      "tempo_busca_s": 0.0511,
+      "tempo_busca_s": 0.0273,
       "pedacos": [
         "05_equipe.txt:0",
         "03_sistemas.txt:0",

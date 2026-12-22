@@ -20,7 +20,7 @@ def retrieve(question, model, conn, top_k=TOP_K):
         """
         SELECT source, chunk_index, text, embedding <=> %s::vector AS distance
         FROM chunks
-        ORDER BY embedding <=> %s::vector
+        ORDER BY embedding <=> %s::vector, id
         LIMIT %s
         """,
         (query_vector, query_vector, n_results),

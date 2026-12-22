@@ -33,7 +33,7 @@ def retrieve_lexical(question, conn, top_k=TOP_K):
         SELECT source, chunk_index, text, ts_rank(tsv, query) AS score
         FROM chunks, to_tsquery('portuguese', %s) AS query
         WHERE tsv @@ query
-        ORDER BY score DESC
+        ORDER BY score DESC, id
         LIMIT %s
         """,
         (or_query, n_results),
