@@ -33,13 +33,13 @@ def parse_arguments(raw):
     return {}
 
 
-def call_ollama(messages, host=OLLAMA_HOST, model_name=OLLAMA_MODEL):
+def call_ollama(messages, host=OLLAMA_HOST, model_name=OLLAMA_MODEL, tools=None):
     payload = {
         "model": model_name,
         "stream": False,
         "think": False,
         "messages": messages,
-        "tools": TOOL_SCHEMAS,
+        "tools": TOOL_SCHEMAS if tools is None else tools,
     }
     request = urllib.request.Request(
         f"{host}/api/chat",
@@ -88,6 +88,7 @@ def first_tool_call(message):
         return None
     function = tool_calls[0].get("function") or {}
     return {
+        "id": tool_calls[0].get("id") or "",
         "name": function.get("name") or "",
         "arguments": parse_arguments(function.get("arguments")),
     }
@@ -170,7 +171,10 @@ def run_agent(
             }
         )
         messages.append(assistant_message(message))
-        messages.append({"role": "tool", "tool_name": name, "content": result})
+        tool_message = {"role": "tool", "tool_name": name, "content": result}
+        if call.get("id"):
+            tool_message["tool_call_id"] = call["id"]
+        messages.append(tool_message)
 
     answer = "Não encontrei a resposta dentro do limite de passos."
     printer("--- parada ---")

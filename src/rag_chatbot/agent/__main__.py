@@ -1,45 +1,88 @@
 import sys
 
-from rag_chatbot.agent.loop import call_ollama, run_agent
-from rag_chatbot.agent.tools import execute_tool
-from rag_chatbot.config import OLLAMA_MODEL
-from rag_chatbot.db import connect, ensure_schema
-from rag_chatbot.graph.db import connect_graph
-from rag_chatbot.ingestion.embed import load_model
+from rag_chatbot.agent.llm import call_llm
+from rag_chatbot.agent.loop import run_agent
+from rag_chatbot.agent.mcp_tools import McpToolSession
+from rag_chatbot.config import LLM_FALLBACK, LLM_PRIMARY
 
 DEFAULT_QUESTION = "Em que andar fica o acervo da Helena Duarte?"
 
 
+def parse_args(argv):
+    use_laya = False
+    parts = []
+    for item in argv:
+        if item == "--laya":
+            use_laya = True
+        else:
+            parts.append(item)
+    question = " ".join(parts).strip() or DEFAULT_QUESTION
+    return use_laya, question
+
+
+def tools_for_route(tools, choice):
+    return [tool for tool in tools if tool["function"]["name"] == choice]
+
+
 def main():
-    question = " ".join(sys.argv[1:]).strip() or DEFAULT_QUESTION
+    use_laya, question = parse_args(sys.argv[1:])
+    route = None
+
+    if use_laya:
+        from rag_chatbot.agent.decide import decide_route
+
+        route = decide_route(question)
+        print("Laya:")
+        print(f"- escolha: {route['choice']}")
+        print(f"- probabilidades: {route['probabilities']}")
+        print(f"- confidence: {route['confidence']}")
+        print()
+        if route["choice"] == "recusa":
+            print("Decisão: recusar")
+            print("Não encontrei a resposta.")
+            return
+
+    session = McpToolSession()
 
     try:
-        conn = connect()
-        ensure_schema(conn)
-        driver = connect_graph()
-        embed_model = load_model()
-    except RuntimeError as error:
-        print(error)
+        session.start()
+    except Exception as error:
+        print(f"Não foi possível conectar ao servidor MCP: {error}")
         raise SystemExit(1)
 
-    context = {"conn": conn, "driver": driver, "embed_model": embed_model}
+    tools = session.tools
+    if route is not None:
+        tools = tools_for_route(session.tools, route["choice"])
+        if not tools:
+            session.close()
+            print(f"O servidor MCP não oferece a tool {route['choice']}.")
+            raise SystemExit(1)
 
     def chat_fn(messages):
-        return call_ollama(messages)
+        body = call_llm(messages, tools=tools)
+        print(
+            f"LiteLLM: modelo={body['model']} "
+            f"fallbacks_tentados={body['attempted_fallbacks']}"
+        )
+        return body
 
     def execute_fn(name, arguments):
-        return execute_tool(name, arguments, context)
+        return session.call(name, arguments)
 
-    print(f"Agente em Python puro. Modelo: {OLLAMA_MODEL}")
+    print("Agente em Python puro.")
+    print(f"LiteLLM principal: {LLM_PRIMARY}")
+    print(f"LiteLLM reserva: {LLM_FALLBACK}")
+    print(f"MCP: {session.protocol_version}")
+    print("Tools pelo MCP:", ", ".join(tool["function"]["name"] for tool in tools))
     print()
 
     try:
-        with driver:
-            result = run_agent(question, chat_fn, execute_fn)
+        result = run_agent(question, chat_fn, execute_fn)
     except RuntimeError as error:
         print(error)
-        conn.close()
         raise SystemExit(1)
+    finally:
+        session.close()
 
     print("Resumo:")
     print(f"- passos: {result['steps']}")
@@ -47,7 +90,6 @@ def main():
     print(f"- tokens de entrada: {result['prompt_tokens']}")
     print(f"- tokens de saída: {result['completion_tokens']}")
     print(f"- tempo: {result['elapsed_s']:.1f} s")
-    conn.close()
 
 
 if __name__ == "__main__":

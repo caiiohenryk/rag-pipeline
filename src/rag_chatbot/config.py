@@ -11,6 +11,8 @@ CHROMA_DIR = PROJECT_ROOT / "chroma_db"
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:1.7b")
 EXTRACTION_MODEL = os.environ.get("EXTRACTION_MODEL", "qwen3:8b")
+LLM_PRIMARY = os.environ.get("LLM_PRIMARY", "ollama_chat/qwen3:1.7b")
+LLM_FALLBACK = os.environ.get("LLM_FALLBACK", "ollama_chat/qwen3:8b")
 
 DATABASE_URL = os.environ.get(
     "DATABASE_URL",
