@@ -1,4 +1,4 @@
-# Chatbot RAG — Dias 1 a 4
+# Chatbot RAG — Dias 1 a 5
 
 Este repositório é o assistente que cresce ao longo do plano de estudos. Cada dia acrescenta uma capacidade e compara com a versão anterior.
 
@@ -10,11 +10,13 @@ O Dia 3 acrescenta um grafo no Neo4j à busca híbrida (v3) e compara com a v2. 
 
 O Dia 4 dá decisão ao assistente. Um agente escolhe entre busca híbrida e consulta ao grafo, observa o retorno e só então responde. Há três implementações: Python puro, LangGraph e CrewAI com pesquisador e redator. Na pergunta “Em que andar fica o acervo da Helena Duarte?”, o agente único em Python puro acertou o térreo em 2,7 s; a dupla do CrewAI também acertou, em 18,3 s e com mais tokens.
 
-![Arquitetura do assistente com agente do Dia 4](docs/arquitetura.png)
+O Dia 5 tira as tools de dentro do agente. A busca híbrida e a consulta ao grafo passam a um servidor MCP em Python, no protocolo 2026-07-28. O agente vira host, lista as tools pelo cliente MCP e chama o servidor. As chamadas de modelo passam pelo LiteLLM, com `qwen3:1.7b` como principal e `qwen3:8b` como reserva. Um cliente avulso usa o mesmo servidor sem o agente. O Laya, opcional, escolhe entre busca, grafo ou recusa antes do ciclo.
 
-Arquitetura do Dia 4: a ingestão grava os trechos no PostgreSQL + PGVector e as relações no Neo4j. Na consulta, o agente decide se pede a busca híbrida, a consulta ao grafo, uma nova tentativa ou a resposta. O Ollama `qwen3:1.7b` redige o texto final citando a fonte. O diagrama editável está em `docs/arquitetura.drawio`. As versões anteriores ficaram em `docs/arquitetura-dia1.png` e `docs/arquitetura-dia2.png`.
+![Arquitetura do assistente com MCP do Dia 5](docs/arquitetura.png)
 
-O chat do terminal (`python -m rag_chatbot.chat`) continua no fluxo fixo da v2: busca híbrida e resposta. Os agentes do Dia 4 entram pelos comandos da seção correspondente.
+Arquitetura do Dia 5: a ingestão continua gravando trechos no PostgreSQL + PGVector e relações no Neo4j. Na consulta, o Laya pode escolher a rota. O host pede o modelo ao LiteLLM e só executa ferramenta pelo cliente MCP. O servidor MCP é quem chama a busca híbrida ou o grafo. O diagrama editável está em `docs/arquitetura.drawio`. As versões anteriores ficaram em `docs/arquitetura-dia1.png`, `docs/arquitetura-dia2.png` e `docs/arquitetura-dia4.png`.
+
+O chat do terminal (`python -m rag_chatbot.chat`) continua no fluxo fixo da v2: busca híbrida e resposta. O LangGraph do Dia 4 também continua chamando as tools direto no código. O caminho novo do Dia 5 é o agente em Python puro.
 
 ## Estrutura
 
@@ -28,7 +30,9 @@ src/rag_chatbot/
 ├── graph/         extração, carga e busca no Neo4j
 ├── generation/    resposta com o Ollama
 ├── chroma/        versão do Dia 1
-└── agent/         ciclo ReAct, LangGraph e CrewAI
+├── mcp_server.py  tools MCP da busca e do grafo
+├── mcp_client.py  cliente avulso do mesmo servidor
+└── agent/         ciclo ReAct, LangGraph, CrewAI, LiteLLM e Laya
 evaluation/        scripts de avaliação, com perguntas e resultados em data/
 tests/             testes sem banco nem modelo
 data/              corpus e relações do grafo
@@ -45,7 +49,7 @@ source .venv/bin/activate
 pip install -e .
 ```
 
-O Ollama precisa estar em execução. Este projeto usa o modelo local `qwen3:1.7b`. Os valores padrão estão em `.env.example`.
+O Ollama precisa estar em execução. O Dia 5 usa `qwen3:1.7b` como modelo principal e `qwen3:8b` como reserva. Os valores padrão estão em `.env.example`.
 
 Suba o PostgreSQL com PGVector e o Neo4j:
 
@@ -104,17 +108,51 @@ Entidades: Pessoa, Local, Servico e Codigo. Relações: DIRIGE, RESPONSAVEL_POR,
 O agente tem duas ferramentas: `busca_hibrida` e `consulta_grafo`. O modelo só pede a ferramenta; a aplicação executa e devolve o resultado. O ciclo para quando há resposta, quando o contexto não chega, ou no teto de 6 passos.
 
 ```bash
-python -m rag_chatbot.agent "Em que andar fica o acervo da Helena Duarte?"
-python -m rag_chatbot.agent "Qual é o telefone da recepção?"
 python -m rag_chatbot.agent.graph_cli "Em que andar fica o acervo da Helena Duarte?"
 python -m rag_chatbot.agent.crew_cli "Em que andar fica o acervo da Helena Duarte?"
 ```
 
-- `src/rag_chatbot/agent/loop.py` é o ciclo em Python puro: pensar, agir, observar e repetir.
+- `src/rag_chatbot/agent/loop.py` é o ciclo em Python puro: pensar, agir, observar e repetir. No Dia 5 esse ciclo passou a chamar as tools pelo MCP.
 - `src/rag_chatbot/agent/graph.py` desenha o mesmo fluxo em LangGraph, com os estados `pensar`, `agir` e `parar`.
 - `src/rag_chatbot/agent/crew.py` monta pesquisador e redator no CrewAI. O pesquisador usa as ferramentas; o redator escreve só com o material da pesquisa.
 
-Sem argumento, os três comandos usam a pergunta da Helena Duarte. No terminal, o agente em Python puro e o de LangGraph imprimem cada decisão, argumento e observação.
+A arquitetura do Dia 4 está em `docs/arquitetura-dia4.png`.
+
+O CrewAI 1.15.54 exige `mcp<2`, incompatível com o SDK do Dia 5. Para repetir o CrewAI: `pip install -e ".[crew]"`. Isso troca o SDK MCP e impede o Dia 5 no mesmo ambiente.
+
+## Dia 5 — MCP, LiteLLM e Laya
+
+O SDK oficial `mcp==2.4.1` fala o protocolo 2026-07-28. O servidor sobe em `stdio`: o host inicia o processo e conversa pela entrada e saída padrão.
+
+```bash
+python -m rag_chatbot.agent "Em que andar fica o acervo da Helena Duarte?"
+python -m rag_chatbot.agent "Qual é o telefone da recepção?"
+python -m rag_chatbot.mcp_client busca_hibrida "telefone da recepção"
+python -m rag_chatbot.mcp_client consulta_grafo "Em que andar fica o acervo da Helena Duarte?"
+python -m rag_chatbot.agent --laya "Qual é o telefone da recepção?"
+python -m rag_chatbot.agent --laya "Qual é a capital da França?"
+```
+
+- `src/rag_chatbot/mcp_server.py` expõe `busca_hibrida` e `consulta_grafo`. A conexão com Postgres, Neo4j e o modelo de embeddings abre uma vez, no lifespan. O modelo só envia `consulta`.
+- `src/rag_chatbot/agent/mcp_tools.py` é o cliente dentro do host: lista as tools e chama o servidor.
+- `src/rag_chatbot/mcp_client.py` é outro cliente, sem agente e sem LLM. Ele prova que o mesmo servidor serve a mais de uma aplicação.
+- `src/rag_chatbot/agent/llm.py` manda as chamadas ao LiteLLM com o prefixo `ollama_chat/`, que preserva o tool calling no Ollama. `LLM_PRIMARY` e `LLM_FALLBACK` estão no `.env.example`.
+- `src/rag_chatbot/agent/decide.py` usa o Laya multilíngue. `--laya` escolhe busca, grafo ou recusa e, se houver tool, deixa só essa tool disponível no ciclo. Na primeira execução o checkpoint é baixado.
+
+Sem argumento, o agente usa a pergunta da Helena Duarte. No terminal ele imprime o protocolo MCP, as tools listadas, o modelo usado pelo LiteLLM e cada decisão.
+
+### Experimentos do Dia 5
+
+```bash
+MCP_WORSEN_TOOL=consulta_grafo python -m rag_chatbot.agent "Em que andar fica o acervo da Helena Duarte?"
+LLM_PRIMARY=ollama_chat/modelo-que-nao-existe python -m rag_chatbot.agent "Em que andar fica o acervo da Helena Duarte?"
+```
+
+`MCP_WORSEN_TOOL=consulta_grafo` troca a descrição dessa tool por “Faz outra coisa.” Nesse teste, o agente escolheu `busca_hibrida` e ainda chegou ao térreo pelos trechos. A descrição da tool muda a escolha.
+
+Com o principal inexistente, o LiteLLM passou ao `qwen3:8b` (`fallbacks_tentados=1`) e o reserva escolheu o grafo. A troca salvou a resposta; o tempo subiu.
+
+No Laya, critérios vagos erraram a rota. Com critérios mais claros, a pergunta da Helena foi para o grafo, o telefone para a busca híbrida e “Qual é a capital da França?” foi recusada. Modelo de decisão só vale depois de medir.
 
 ## Testes
 
