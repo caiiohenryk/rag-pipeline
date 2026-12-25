@@ -1,0 +1,448 @@
+{
+  "local": {
+    "modelo": "ollama_chat/qwen3:1.7b",
+    "resumo": {
+      "perguntas": 15,
+      "acertos": 11,
+      "fieis": 11,
+      "citacoes": 14,
+      "tempo_medio_s": 1.7154,
+      "tokens_entrada": 9972,
+      "tokens_saida": 761
+    }
+  },
+  "nuvem": {
+    "modelo": "openrouter/meta-llama/llama-3.1-8b-instruct",
+    "resumo": {
+      "perguntas": 15,
+      "acertos": 7,
+      "fieis": 7,
+      "citacoes": 10,
+      "tempo_medio_s": 0.854,
+      "tokens_entrada": 9794,
+      "tokens_saida": 343
+    }
+  },
+  "perguntas": [
+    {
+      "id": 1,
+      "pergunta": "Qual é o endereço da Biblioteca Aurora?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "O endereço da Biblioteca Aurora é Rua do Sol, número 48, no bairro da Boa Vista. \n\nFonte: [fonte=01_apresentacao.txt chunk=0]",
+        "tokens_entrada": 770,
+        "tokens_saida": 45,
+        "tempo_s": 3.4802,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "A Biblioteca Municipal de Recife Aurora fica na Rua do Sol, número 48, no bairro da Boa Vista. \n\nfonte=01_apresentacao.txt chunk=0",
+        "tokens_entrada": 759,
+        "tokens_saida": 40,
+        "tempo_s": 1.2938,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      }
+    },
+    {
+      "id": 2,
+      "pergunta": "Qual é o valor da multa por atraso?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "O valor da multa por atraso é de R$ 1,50 por livro e por dia. \n\nFonte: [fonte=02_emprestimos.txt chunk=0]",
+        "tokens_entrada": 656,
+        "tokens_saida": 44,
+        "tempo_s": 1.5936,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "R$ 1,50 por livro e por dia. (fonte=02_emprestimos.txt chunk=0)",
+        "tokens_entrada": 638,
+        "tokens_saida": 27,
+        "tempo_s": 0.7959,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      }
+    },
+    {
+      "id": 3,
+      "pergunta": "Quem é a bibliotecária do acervo infantil?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "A bibliotecária do acervo infantil é Helena Duarte, conforme indicado no trecho [fonte=05_equipe.txt chunk=0].",
+        "tokens_entrada": 776,
+        "tokens_saida": 34,
+        "tempo_s": 1.4246,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "fonte=05_equipe.txt chunk=0\nA bibliotecária responsável pelo acervo infantil é Helena Duarte.",
+        "tokens_entrada": 771,
+        "tokens_saida": 28,
+        "tempo_s": 0.8447,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      }
+    },
+    {
+      "id": 4,
+      "pergunta": "Quantos lugares tem a sala de estudos do terceiro andar?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "A sala de estudos do terceiro andar tem 40 lugares. \n\nFonte: [fonte=04_espacos.txt chunk=0]",
+        "tokens_entrada": 645,
+        "tokens_saida": 36,
+        "tempo_s": 1.3333,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "40 (fonte=04_espacos.txt, chunk=0)",
+        "tokens_entrada": 621,
+        "tokens_saida": 17,
+        "tempo_s": 1.5069,
+        "acerto": false,
+        "cita_fonte": true,
+        "fiel": false
+      }
+    },
+    {
+      "id": 5,
+      "pergunta": "Qual é o prazo do empréstimo padrão?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "O prazo do empréstimo padrão é de 14 dias. \n\nFonte: [fonte=02_emprestimos.txt chunk=0]",
+        "tokens_entrada": 696,
+        "tokens_saida": 37,
+        "tempo_s": 1.3464,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "O prazo do empréstimo padrão é de 14 dias. \n\nfonte=02_emprestimos.txt\nchunk=0",
+        "tokens_entrada": 700,
+        "tokens_saida": 31,
+        "tempo_s": 0.828,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      }
+    },
+    {
+      "id": 6,
+      "pergunta": "Qual documento de residência é aceito no cadastro?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "O documento de residência aceito no cadastro é o comprovante de residência emitido há no máximo 90 dias. \n\nFonte: [fonte=06_cadastro.txt chunk=0]",
+        "tokens_entrada": 663,
+        "tokens_saida": 46,
+        "tempo_s": 1.4851,
+        "acerto": false,
+        "cita_fonte": true,
+        "fiel": false
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "Não encontrou.",
+        "tokens_entrada": 663,
+        "tokens_saida": 5,
+        "tempo_s": 0.7797,
+        "acerto": false,
+        "cita_fonte": false,
+        "fiel": false
+      }
+    },
+    {
+      "id": 7,
+      "pergunta": "O que significa o erro ERR-4032?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "O erro ERR-4032 significa que o cartão do leitor está bloqueado. Para desbloqueio, o leitor deve ir à recepção com documento oficial, após a devolução dos livros e do pagamento da multa.\n\nFonte: [fonte=03_sistemas.txt chunk=1]",
+        "tokens_entrada": 532,
+        "tokens_saida": 72,
+        "tempo_s": 1.7524,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "Não encontrou.",
+        "tokens_entrada": 512,
+        "tokens_saida": 5,
+        "tempo_s": 0.5231,
+        "acerto": false,
+        "cita_fonte": false,
+        "fiel": false
+      }
+    },
+    {
+      "id": 8,
+      "pergunta": "Para que serve o código COL-HIST-PE?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "O código COL-HIST-PE é usado para a reserva de obras raras da coleção de história de Pernambuco na sala de leitura do segundo andar. A fonte é [fonte=02_emprestimos.txt chunk=1].",
+        "tokens_entrada": 558,
+        "tokens_saida": 56,
+        "tempo_s": 1.5324,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "Encontrei a resposta na fonte 02_emprestimos.txt, chunk=1. O código COL-HIST-PE é usado para consultar obras raras da coleção de história de Pernambuco, que só podem ser acessadas na sala de leitura do segundo andar.",
+        "tokens_entrada": 563,
+        "tokens_saida": 62,
+        "tempo_s": 0.876,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      }
+    },
+    {
+      "id": 9,
+      "pergunta": "O que o leitor deve informar quando o aplicativo Aurora Digital falha no login?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "Segundo o trecho da fonte [fonte=07_acervo_digital.txt chunk=1], quando o aplicativo da plataforma falha no login, o leitor deve informar o identificador APP-DIG-55. \n\nFonte: [fonte=07_acervo_digital.txt, chunk=1]",
+        "tokens_entrada": 683,
+        "tokens_saida": 71,
+        "tempo_s": 2.1285,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "O leitor deve informar o identificador APP-DIG-55. (fonte=07_acervo_digital.txt, chunk=1)",
+        "tokens_entrada": 664,
+        "tokens_saida": 32,
+        "tempo_s": 1.4055,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      }
+    },
+    {
+      "id": 10,
+      "pergunta": "Como se chama a rede sem fio disponível para quem frequenta a biblioteca?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "A rede sem fio disponível para quem frequenta a biblioteca se chama **Aurora-Leitores**, conforme indicado no trecho:\n\n[fonte=04_espacos.txt chunk=0]  \nO wifi da biblioteca se chama **Aurora-Leitores**...",
+        "tokens_entrada": 719,
+        "tokens_saida": 64,
+        "tempo_s": 1.9293,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "A rede sem fio disponível para quem frequenta a biblioteca se chama Aurora-Leitores. \n\nfonte=04_espacos.txt chunk=0",
+        "tokens_entrada": 715,
+        "tokens_saida": 35,
+        "tempo_s": 0.7458,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      }
+    },
+    {
+      "id": 11,
+      "pergunta": "Posso estender o prazo de um livro que já peguei emprestado?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "Não, não é possível estender o prazo de um livro que já foi emprestado. O texto indica que o empréstimo pode ser renovado apenas uma única vez, por mais 7 dias, no balcão ou pelo portal do leitor. Após esse prazo, o livro em atraso não pode ser renovado e o cartão do leitor fica bloqueado até a devolução e o pagamento da multa.\n\nFonte: [fonte=02_emprestimos.txt chunk=0]",
+        "tokens_entrada": 675,
+        "tokens_saida": 113,
+        "tempo_s": 2.4729,
+        "acerto": false,
+        "cita_fonte": true,
+        "fiel": false
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "Não encontrou.",
+        "tokens_entrada": 644,
+        "tokens_saida": 5,
+        "tempo_s": 0.5367,
+        "acerto": false,
+        "cita_fonte": false,
+        "fiel": false
+      }
+    },
+    {
+      "id": 12,
+      "pergunta": "Crianças com menos de 14 anos conseguem tirar a carteirinha sozinhas?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "Não encontrou.",
+        "tokens_entrada": 695,
+        "tokens_saida": 5,
+        "tempo_s": 0.7114,
+        "acerto": false,
+        "cita_fonte": false,
+        "fiel": false
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "Não encontrou.",
+        "tokens_entrada": 674,
+        "tokens_saida": 5,
+        "tempo_s": 0.5072,
+        "acerto": false,
+        "cita_fonte": false,
+        "fiel": false
+      }
+    },
+    {
+      "id": 13,
+      "pergunta": "Em que dia a senha do wifi é trocada?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "A senha do wifi é trocada toda segunda-feira. Fonte: [fonte=04_espacos.txt chunk=0].",
+        "tokens_entrada": 683,
+        "tokens_saida": 30,
+        "tempo_s": 1.3714,
+        "acerto": false,
+        "cita_fonte": true,
+        "fiel": false
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "Não encontrou. (fonte=04_espacos.txt chunk=0)",
+        "tokens_entrada": 658,
+        "tokens_saida": 18,
+        "tempo_s": 0.6052,
+        "acerto": false,
+        "cita_fonte": true,
+        "fiel": false
+      }
+    },
+    {
+      "id": 14,
+      "pergunta": "Quantos e-books cada leitor pode manter ao mesmo tempo?",
+      "rank": 1,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "Cada leitor pode manter até 2 e-books emprestados ao mesmo tempo, conforme informado no trecho [fonte=07_acervo_digital.txt chunk=0].",
+        "tokens_entrada": 648,
+        "tokens_saida": 42,
+        "tempo_s": 1.4817,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "fonte=07_acervo_digital.txt chunk=0\nResposta: 2 e-books.",
+        "tokens_entrada": 652,
+        "tokens_saida": 22,
+        "tempo_s": 0.9848,
+        "acerto": false,
+        "cita_fonte": true,
+        "fiel": false
+      }
+    },
+    {
+      "id": 15,
+      "pergunta": "O que acontece na reincidência de quem descumpre as regras de conduta?",
+      "rank": 3,
+      "busca_acertou": true,
+      "local": {
+        "modelo_pedido": "ollama_chat/qwen3:1.7b",
+        "modelo_usado": "ollama_chat/qwen3:1.7b",
+        "resposta": "Na reincidência de quem descumpre as regras de conduta, o cartão pode ser suspenso por 15 dias, com registro no código interno SUSP-REG-08.  \nFonte: [fonte=08_regras_conduta.txt chunk=1].",
+        "tokens_entrada": 573,
+        "tokens_saida": 66,
+        "tempo_s": 1.6873,
+        "acerto": true,
+        "cita_fonte": true,
+        "fiel": true
+      },
+      "nuvem": {
+        "modelo_pedido": "openrouter/meta-llama/llama-3.1-8b-instruct",
+        "modelo_usado": "meta-llama/llama-3.1-8b-instruct",
+        "resposta": "Não encontrei a resposta na fonte.",
+        "tokens_entrada": 560,
+        "tokens_saida": 11,
+        "tempo_s": 0.5769,
+        "acerto": false,
+        "cita_fonte": false,
+        "fiel": false
+      }
+    }
+  ]
+}
